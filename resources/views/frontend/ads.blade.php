@@ -32,8 +32,8 @@
     <link rel="stylesheet" href="{{ asset('style/timepicker/timepicker.css') }}">
     <link rel="stylesheet" href="{{ asset('style/datepicker/datepicker.min.css') }}">
     <script src="{{asset('style/datepicker/datepicker.min.js')}}"></script>
-    
- 
+
+
     <style>
         @font-face {
             font-family: SVN-Volte-Rounded-Regular;
@@ -67,35 +67,20 @@
 </head>
 <body class="  " >
 
-    <div class="main pt-3" >
-        <div class="container-fluid">
-       
-            <div class="row">
-                <div class="col-md-12 col-lg-8 col-xl-9">
-                    <div class="video_view">
+    <div class="main " >
+        <div class="container">
 
-                        <div class="video">
-                            <?php
-                                if($video->img){
-                                    $video_thumb = asset('media/'.$video->user_id.'/img/video/'.$video->img);
-                                }else{
-                                    $video_thumb = asset('theme/img_def.png');
-                                }
-                            ?>
-
-                            <video width="100%" controls id="vid" webkit-playsinline playsinline  poster="{{$video_thumb}}" >
-                                <source src="{{asset('media/'.$video->user_id.'/video/course/'.$video->name_video)}}" type="video/mp4">
-                                <source src="movie.ogg" type="video/ogg">
-                                Trình duyệt không hỗ trợ video
-                            </video>
-                        </div>
-                        <div class="text-end" style="display:none">  Thời gian: <span id="currentTime">0</span> giây </div>
-                        <div class="video-title">
-                            {{$video->title}}
-                        </div>
+            {{-- diem  --}}
+            <div class="row justify-content-center">
+                <div class="col-md-7">
+                    <div class="text-center">
+                        @if(Auth::user())
+                            <div class="auth-name color-main ">
+                                <h4>Xin chào: {{Auth::user()->name}}</h4>
+                            </div>
+                        @endif
                     </div>
-                </div>
-                <div class="col-md-12  col-lg-4 col-xl-3">
+                    {{-- diem kien thuc  --}}
                     <div class="video_button  mt-2">
                         <div class="video-point">
                             <table class="table-pointer w-100">
@@ -103,8 +88,6 @@
                                     <tr >
                                         <th class="table-pointer-th text-center">Điểm kiến thức</th>
                                         <th class="table-pointer-th text-center">Điểm tập trung</th>
-
-                                        <th class="table-pointer-th text-center">Phần thưởng</th>
                                     </tr>
                                 </thead>
                                 <tbody >
@@ -123,24 +106,64 @@
                                                 0
                                             @endif
                                         </td>
-
-
-                                        <td class="text-center">
-                                            <img src="{{asset('theme/gift.svg')}}" class="img_gift">
-                                        </td>
                                    </tr>
                                 </tbody>
                             </table>
                         </div>
+                        {{-- video  --}}
+                        <div class="video-mode">
+
+                            <div class="video-title mt-2 bg-main text-white pl-2">
+                                {{$video->title}}
+                            </div>
+                            <div class="video_view">
+                                <div class="video">
+                                    <?php
+                                        if($video->img){
+                                            $video_thumb = asset('media/'.$video->user_id.'/img/video/'.$video->img);
+                                        }else{
+                                            $video_thumb = asset('theme/img_def.jpg');
+                                        }
+                                    ?>
+
+                                    <video width="100%" controls id="vid" webkit-playsinline playsinline  poster="{{$video_thumb}}" >
+                                        <source src="{{asset('media/'.$video->user_id.'/video/course/'.$video->name_video)}}" type="video/mp4">
+                                        <source src="movie.ogg" type="video/ogg">
+                                        Trình duyệt không hỗ trợ video
+                                    </video>
+                                </div>
+                                <div class="text-end" style="display:none">  Thời gian: <span id="currentTime">0</span> giây </div>
+
+                            </div>
+                        </div>
+                        {{-- like  --}}
+                        <div class="like-mod">
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="div-flex">
+                                        {{$video->view}} Lượt xem
+                                    </div>
+                                </div>
+                                <div class="col-6  justify-content-end">
+                                    @include('frontend/video/like_and_star')
+                                </div>
+                            </div>
+                        </div>
+
                         {{-- deep   --}}
                         <div class="button-deep text-center">
-                            <div class="color-main">Hãy nhấn vào nút “3 GỐC”</div>
-                            <div class="color-main">để nhận thưởng mỗi khi nghe từ</div>
-                            <div>
+                            <div class="button-deep-text">
+                                 <div class="color-main">Tập trung xem video và nhấn “CHỌN” </div>
+                                <div class="color-main">khi nghe thấy từ khóa:</div>
+                            </div>
+
+                            <div class="my-3">
                                 @foreach($question_button_list as $key_b => $question_button)
-                                    <div class="question_button question_button-{{$key_b+1}} @if($key_b > 0) question_button_none @endif">
-                                        <div class="color-orgin text-deep"><h5>"@if($question_button->F_answer_button){{$question_button->F_answer_button->name}}@endif"</h5></div>
-                                        <img src="{{asset('theme/deep-3goc.svg')}}" class=" button_answer time_video_button" data-question_id="{{$question_button->id}}" data-question_type="button" data-key="{{$key_b+1}}" data-count="{{$question_button_list->count()}}" id="nut_bam" width="150px" />
+                                    <div class=" question_button question_button-{{$key_b+1}} @if($key_b > 0) question_button_none @endif">
+                                        <div class="color-orgin text-deep my-3"><h5>"@if($question_button->F_answer_button){{$question_button->F_answer_button->name}}@endif"</h5></div>
+                                        <div class="text-center">
+                                            <div class="w-100 button_answer time_video_button" data-question_id="{{$question_button->id}}" data-question_type="button" data-key="{{$key_b+1}}" data-count="{{$question_button_list->count()}}" id="nut_bam"  >CHỌN</div>
+                                       </div>
                                     </div>
                                 @endforeach
                             </div>
@@ -149,45 +172,13 @@
 
                     </div>
                 </div>
-
             </div>
-            <div class="row">
-                <div class="col-xl-9 col-lg-8 col-md-7">
-                    <div class="mt-4">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="div-flex">
-                                    @if(Auth::user())
-                                        <div class="me-3">
-                                            @if(Auth::user()->img)
-                                                <img src="{{asset('media/'.Auth::user()->id.'/img/avatar/'.Auth::user()->img)}}" height="50px" class="rounded-circle mt-2">
-                                            @else
-                                                <img src="{{asset('theme/img_def.png')}}" height="50px" class="rounded-circle">
-                                            @endif
-                                        </div>
-                                        <div class="video-title-techer-name mt-2">
-                                            {{Auth::user()->name}}
-                                        </div>
 
-                                    @endif
-                                </div>
-                            </div>
-                            <div class="col-md-6  justify-content-end">
-                                @include('frontend/video/like_and_star')
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="webux-bg-light my-4 p-3">
-                        Bạn nhận được <span class="text-danger">10 điểm/mỗi</span> lượt bấm đúng và <span class="text-danger">15 điểm</span> cho mỗi câu trả lời quiz đúng <br>
-                    </div>
+             <!-- Modal -->
+            <div class="row justify-content-center">
+                <div class="col-md-7">
                     <div class="content">
 
-                        {{-- binh luan --}}
-                       <div>
-                            <?php $comment_type = 'videoLive'; ?>
-                            @include('frontend/video/comment')
-                       </div>
                         <!-- Modal -->
                         <?php $time_and_question = ''; $n=0; ?>
                             @foreach($question_list as $time_display => $question_array)
@@ -338,19 +329,7 @@
                     </div>
 
                 </div>
-                <div class="col-xl-3 col-lg-4 col-md-5">
-                    <div class="sidebar">
 
-                        <hr>
-                        <button class="btn btn-primary rounded-pill  mb-3">Video cùng khóa học</button>
-                        <div class="video-relate">
-                            @foreach($video_relate as $video_r)
-                                @include('frontend/inc/video_mod')
-
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
         @include('frontend/video/deepview_modal')

@@ -32,13 +32,8 @@ use App\Model\M_slide_img;
 use App\Model\M_learning_roadmap;
 use App\Model\M_learning_roadmap_lesson;
 use App\Model\M_config;
-use App\Model\M_attendance_answer;
-use App\Model\M_attendance_question;
-use App\Model\M_attendance;
-use App\Model\M_student_group;
 use App\Model\M_exercise;
 use App\Model\M_user_student_group;
-use App\Model\M_zoom_history;
 use App\Model\M_exercise_question;
 use App\Model\M_course_post;
 use App\Model\User;
@@ -88,7 +83,10 @@ class Controller extends BaseController
     }
 
     public function get_home(){
-        $course_id =  38;
+        if(!Auth::user()){
+            return redirect('regis-ads');
+        }
+     $course_id =  38;
         $course = M_course::where('id',$course_id)->first();
 
         $video = M_video::where('course_id', $course_id)->first();
@@ -101,53 +99,23 @@ class Controller extends BaseController
         }else{
             $time_view = 0;
         }
-        if(!Auth::user()){
-            $back = asset('khoa-hoc/'.$course_id.'/video/'.$video_id);
-            return redirect('auth/login?back='.$back)->with('alert','Bạn vui lòng đăng nhập để xem khóa học');
-        }else{
 
-            $user_course = M_user_course::where('user_id',Auth::user()->id)->where('course_id',$video->course_id)->where('video_id',$video_id)->where('type','video')->first();
-            if(!$user_course){
-                $user_course = new M_user_course;
-                $user_course -> user_id = Auth::user()->id;
-                $user_course -> course_id = $video->course_id;
-                $user_course -> video_orderby = $video->orderby;
-                $user_course -> time = 0;
-                $user_course -> time_percent = 0;
-                $user_course -> time_total = 0;
-                $user_course -> video_id = $video_id;
-                $user_course -> type = 'video';
-                $user_course -> save();
-            }
-        }
-        // kiem tra dang ky hoa hoc chua
-        $user_course = M_user_course::where('user_id',  Auth::user()->id)->where('course_id', $course_id)->where('video_id', 0)->first();
+
+        $user_course = M_user_course::where('user_id',Auth::user()->id)->where('course_id',$video->course_id)->where('video_id',$video_id)->where('type','video')->first();
         if(!$user_course){
-            return redirect('khoa-hoc/'.$course_id.'#noti_Modal')->with('alert_error','Bạn chưa đăng ký khóa học này');
+            $user_course = new M_user_course;
+            $user_course -> user_id = Auth::user()->id;
+            $user_course -> course_id = $video->course_id;
+            $user_course -> video_orderby = $video->orderby;
+            $user_course -> time = 0;
+            $user_course -> time_percent = 0;
+            $user_course -> time_total = 0;
+            $user_course -> video_id = $video_id;
+            $user_course -> type = 'video';
+            $user_course -> save();
         }
 
-        if($video -> orderby > 1){
-            // video dau tien
-            $video_first = M_video::where('user_id',$video->user_id)->where('course_id',$video->course_id)->where('orderby',1)->first();
-            // kiem tra video xem da hoc chua
-            $user_course_check = M_user_course::where('video_id',$video_id)->where('user_id',Auth::user()->id)->where('course_id',$video->course_id)->where('video_orderby',$video->orderby)->first();
-            // neu chua hoc
-            if($user_course_check->time == 0){
-                $video_orderby_pre = $video->orderby - 1;
-                // kiem tra video truoc hoc chua
-                $user_course_pre = M_user_course::where('user_id',Auth::user()->id)->where('course_id',$video->course_id)->where('video_orderby',$video_orderby_pre)->first();
-                if(isset($user_course_pre->time_percent)){
-                    $user_course_pre_percent = $user_course_pre->time_percent;
 
-                    // neu thoi gian video truoc hoc nho hon 90
-                    if($user_course_pre_percent <  90){
-                        return redirect('khoa-hoc/'.$course_id.'/video/'.$video_first->id.'#noti_Modal')->with('alert_error','Bạn chưa học xong video trước');
-                    }
-                }else{
-                    return redirect('khoa-hoc/'.$course_id.'/video/'.$video_first->id.'#noti_Modal')->with('alert_error','Bạn chưa học xong video trước');
-                }
-            }
-        }
 
         $view =  $video -> view;
         $video -> view = $view +1;
@@ -176,8 +144,31 @@ class Controller extends BaseController
 
        return view('frontend/ads',['time_view' =>$time_view, 'course' =>$course, 'question_list' => $question_list,'comment_list' =>$comment_list,  'question_button_list' =>$question_button_list,  'video_relate'=>$video_relate,  'title'=>$title,'key'=>$key,'des'=>$des,  'video' =>$video]);
     }
-   
-    
+
+
+    public function post_regis_ads(Request $request){
+        $user = new User;
+        $user -> email = $request ->tel;
+        $user -> password = bcrypt('aiwow@123@');
+        $user -> user_type_id = 3;
+        $user -> name = $request -> name;
+        $user -> tel = $request -> tel;
+        $user -> status = 'on';
+        $user -> point_knowledge = 10;
+        $user -> point_deepview = 10;
+
+        $user -> save();
+
+        Auth::loginUsingId($user->id, true);
+
+
+        return redirect('');
+    }
+    public function get_regis_ads(){
+
+
+        return view('frontend/regis_ads',[ 'key'=> '','des'=> '',  'title' => 'Đăng ký']);
+    }
     public function get_cat($url){
         $cat = M_cat::where('url',$url)->first();
         $course_list = M_course::where('cat_id',$cat->id)->where('status','on')->orderby('id','desc')->paginate(24);
@@ -203,7 +194,7 @@ class Controller extends BaseController
         if(Auth::user()){
             $check_user_course = M_user_course::where('user_id', Auth::user()->id)->where('course_id', $id)->where('type','course')->first();
         }
-     
+
 
         $key = '';
         if($course->title_seo == ''){
@@ -220,7 +211,7 @@ class Controller extends BaseController
         return view('frontend/course',['page_type'=>'course','course'=>$course, 'check_user_course' => $check_user_course,  'video_list'=>$video_list, 'index_meta'=>$index_meta,'des'=>$des,'key'=>$key,'title'=>$title]);
     }
 
-    
+
 
     public function get_video($course_id, $video_id){
         $video = M_video::where('id',$video_id)->first();
@@ -307,8 +298,8 @@ class Controller extends BaseController
        return view('frontend/video',['time_view' =>$time_view, 'course' =>$course, 'question_list' => $question_list,'comment_list' =>$comment_list,  'question_button_list' =>$question_button_list,  'video_relate'=>$video_relate,  'title'=>$title,'key'=>$key,'des'=>$des,  'video' =>$video]);
     }
 
-    
-     
+
+
 
 
     public function get_account(Request $request){
@@ -442,7 +433,7 @@ class Controller extends BaseController
 
         return  redirect()->back()->withFragment('#noti_Modal')->with('alert','Bạn đã đăng ký khóa học thành công');
     }
- 
+
     public function get_search(Request $request){
         $type = $request -> type;
         $keyword = $request -> keyword;
@@ -459,8 +450,8 @@ class Controller extends BaseController
 
     }
 
-    
-    
+
+
     public function get_scores(Request $request, $course_id){
         $course_id = $request -> course_id;
         return ;
@@ -470,7 +461,7 @@ class Controller extends BaseController
 
     }
 
-    
+
     public function get_huyen($tinh_id){
         $huyen_list = M_huyen::where('tinh_id',$tinh_id)->get();
         echo '<option value="">Tất cả huyện</option>';

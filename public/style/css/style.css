@@ -52,13 +52,13 @@ a {
 }
 .btn-main {
     color: #fff;
-    background-color: #1D7A92;
+    background-color: #0057CC;
     border-color: #0d6efd;
     border-radius: 10px;
     font-weight: bold;
 }
 table thead {
-    background-color: #1D7A92;
+    background-color: #0057CC;
     color: #fff;
 }
 .table-hover > tbody > tr:hover > * {
@@ -68,15 +68,15 @@ table thead {
 
 .btn-main:hover {
     color: #fff;
-    background-color: #1D7A92;
+    background-color: #0057CC;
     border-color: #0a58ca;
 }
 .title-main {
-    color: #1D7A92;
+    color: #0057CC;
     font-family: SVN-Volte-Rounded-Bold;
 }
 .bg-main {
-    background-color: #1D7A92;
+    background-color: #0057CC;
 }
 .color-main {
     color: #0057CC;
@@ -169,7 +169,7 @@ footer a{
 }
 
 .func-mod:hover {
-    background-color: #1D7A92;
+    background-color: #0057CC;
     color: #fff;
 }
 .func-mod:hover a{
@@ -189,7 +189,7 @@ footer a{
 .func-sm-mod-name {
     font-weight: bold;
     font-size: 15px;
-    color: #1D7A92;
+    color: #0057CC;
     height: 44px;
     display: flex;
     align-items: center;
@@ -265,48 +265,54 @@ footer a{
     margin-top: -1px;
 }
 .table-pointer-th {
-    background-color: #E4F5FF;
-    color: #1D7A92;
+    background-color: #0057CC;
+    color: #fff;
     padding: 15px 5px;
+    font-size: 18px;
 }
 
 table.table-pointer tr th:first-child {
     border-top-left-radius: 10px;
-    border-right: 2px solid #61c2fa ;
+    border-right: 2px solid #0057CC ;
 }
 table.table-pointer tr th:last-child {
     border-top-right-radius: 10px;
-    border-left: 2px solid #61c2fa ;
+    border-left: 2px solid #0057CC ;
 }
 table.table-pointer tr td:first-child {
-    border-right: 2px solid #61c2fa ;
+    border-right: 2px solid #0057CC ;
 }
 table.table-pointer tr td:last-child {
-    border-left: 2px solid #61c2fa ;
+    border-left: 2px solid #0057CC ;
 }
 table.table-pointer {
     border-collapse: collapse;
     border-radius: 10px;
     border-style: hidden; /* hide standard table (collapsed) border */
-    box-shadow: 0 0 0 2px #61c2fa ; /* this draws the table border  */
+    box-shadow: 0 0 0 2px #0057CC ; /* this draws the table border  */
 }
 .table-pointer-number {
     font-size: 50px;
     color: #fff;
-    padding: 10px 0px;
+    padding-bottom: 10px;
     font-family: SVN-Volte-Rounded-Bold;
     -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 3px #1D7A92;
-    /* text-shadow: -3px -3px 0 #1D7A92, 3px -3px 0 #1D7A92, -3px 3px 0 #1D7A92, 3px 3px 0 #1D7A92; */
+    -webkit-text-stroke: 3px #0057CC;
+    /* text-shadow: -3px -3px 0 #0057CC, 3px -3px 0 #0057CC, -3px 3px 0 #0057CC, 3px 3px 0 #0057CC; */
 }
 .button-deep {
     background-color: #E4F5FF;
-    padding: 20px 20px;
-    border: 2px solid #61c2fa ;
+    padding: 20px 10px;
+    border: 2px solid #0057CC ;
     border-radius: 10px;
-    margin-top:30px;
-    font-size: 16px;
+    margin-top: 10px;
+    font-size: 18px;
     font-family: SVN-Volte-Rounded-Bold;
+}
+.auth-name {
+    font-size: 18px;
+    font-family: SVN-Volte-Rounded-Bold;
+    margin-top: 10px;
 }
 .text-deep {
     text-transform: uppercase;
@@ -316,9 +322,19 @@ table.table-pointer {
     min-height: 200px;
 
 }
+.like-mod {
+    background-color: #e4f5ff;
+    padding: 10px;
+    font-family: SVN-Volte-Rounded-Bold;
+    border-radius: 10px;
+}
+
 .video-title {
     font-family: SVN-Volte-Rounded-Bold;
     font-size: 30px;
+    padding: 10px;
+    border-radius: 10px;
+    color: #0057CC;
 }
 .video-title-techer-name {
     font-size: 20px;
@@ -340,7 +356,7 @@ table.table-pointer {
 }
 .course_function_title {
     font-size:  25px;
-    color: #1D7A92;
+    color: #0057CC;
 }
 .slide_list, .discipline_list {
     border: 1px solid #989898;
@@ -445,7 +461,7 @@ hr.course-mod-hr {
 }
 
 .func-sm-mod:hover {
-    background-color: #1D7A92;
+    background-color: #0057CC;
     border-top: 2px solid #0b6278;
     border-left: 2px solid #0b6278;
     border-right: 2px solid #0b6278;
@@ -522,7 +538,7 @@ hr.course-mod-hr {
 
 .button-custome {
     padding: 12px 20px;
-    background-color: #1D7A92;
+    background-color: #0057CC;
     border-radius: 40px;
     box-shadow: 0px 3px #006CD1;
     font-family:  SVN-Volte-Rounded-SemiBold;
@@ -540,7 +556,7 @@ hr.course-mod-hr {
 }
 .button-custome-line {
     padding: 12px 20px;
-    border: 2px solid #1D7A92;
+    border: 2px solid #0057CC;
     border-radius: 40px;
     box-shadow: 0px 3px #006CD1;
     font-family:  SVN-Volte-Rounded-SemiBold;
@@ -548,7 +564,7 @@ hr.course-mod-hr {
 }
 .style-blah {
     border-radius: 100px;
-    border: 2px solid #1D7A92;
+    border: 2px solid #0057CC;
 }
 .form-setting label {
     font-family:  SVN-Volte-Rounded-SemiBold;
@@ -638,6 +654,18 @@ hr.course-mod-hr {
     height: 45px;
 }
 .button_answer {
+    background: #0E68EF;
+    color: #fff;
+    box-shadow: -2px 6px 5px #aaaaaa;
+    padding: 10px 0px;
+    font-size: 20px;
+}
+.pr{
+    position: relative;
+}
+.pab{
+    position: fixed;
+    bottom: 0px;
     width: 100%;
 }
 .nav-item-sign a{
@@ -661,7 +689,7 @@ hr.course-mod-hr {
 
   /* Handle */
   .video-comment-list::-webkit-scrollbar-thumb {
-    background: #1D7A92;
+    background: #0057CC;
     border-radius: 10px;
   }
 
@@ -699,16 +727,15 @@ hr.course-mod-hr {
     }
     .button-deep {
         margin-top: 19px;
-        padding: 7px 20px;
+        padding: 7px 10px;
     }
     .table-pointer-number {
         padding: 0px;
         font-size: 40px;
-        -webkit-text-stroke: 2px #1D7A92;
+        -webkit-text-stroke: 2px #0057CC;
     }
-    .button_answer {
-        width: 79%;
-    }
+
+
     #vid {
         height: 400px;
     }
@@ -787,10 +814,10 @@ hr.course-mod-hr {
     padding-right: 5px;
 }
 .support-mod {
-    border: 1px solid #1D7A92;
+    border: 1px solid #0057CC;
     border-radius:  40px;
     padding: 10px 20px;
-    color: #1D7A92;
+    color: #0057CC;
     font-weight: bold;
     align-items: center;
     justify-content: center;
@@ -873,9 +900,8 @@ hr.course-mod-hr {
         display: block !important;
         text-align: center;
     }
-    .button_answer {
-        width: 70%;
-    }
+
+
     .navbar-brand img {
         height: 25px;
     }
@@ -930,9 +956,9 @@ a.a-top-menu img {
     background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 .modal-content {
-    border: 2px solid #1D7A92 !important;
+    border: 2px solid #0057CC !important;
     border-radius: 21px !important;
-    border-bottom: 1px solid #1D7A92 !important;
+    border-bottom: 1px solid #0057CC !important;
 }
 .gach-blue {
     height: 1px !important;
@@ -995,7 +1021,7 @@ a.a-top-menu img {
 }
 .btn-primary {
     color: #fff;
-    background: #1D7A92 !important;
+    background: #0057CC !important;
 }
 
 .button-green {
@@ -1014,7 +1040,7 @@ a.a-top-menu img {
 }
 .button-blue {
     color: #fff !important;
-    background: linear-gradient(180deg, #2CA9C9 0%, #1D7A92 100%);
+    background: linear-gradient(180deg, #2CA9C9 0%, #0057CC 100%);
     font-family: SVN-Volte-Rounded-Bold !important;
      border-left: 1px solid #0F5D71;
     border-bottom:  4px solid #0F5D71;

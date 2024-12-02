@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.0
+-- version 5.1.3
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 02, 2024 at 10:48 AM
--- Server version: 10.4.25-MariaDB
--- PHP Version: 7.4.30
+-- Generation Time: Dec 02, 2024 at 07:00 PM
+-- Server version: 10.4.24-MariaDB
+-- PHP Version: 7.4.28
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -4763,7 +4763,8 @@ CREATE TABLE `likes` (
 --
 
 INSERT INTO `likes` (`id`, `user_id`, `video_id`, `type`, `status`, `created_at`, `updated_at`) VALUES
-(6, 5, 17, NULL, NULL, '2024-01-05 08:44:30', '2024-01-05 08:44:30');
+(6, 5, 17, NULL, NULL, '2024-01-05 08:44:30', '2024-01-05 08:44:30'),
+(12, 840, 105, NULL, NULL, '2024-12-02 17:52:13', '2024-12-02 17:52:13');
 
 -- --------------------------------------------------------
 
@@ -7884,7 +7885,8 @@ INSERT INTO `users` (`id`, `user_id_app`, `api_token`, `name`, `code`, `email`, 
 (836, NULL, NULL, 'NGUYEN THI KHANH HOAI', 'D0916', '0945545645', '0', '0', '0', '$2y$10$7T4n7/LZNszwOFD.IvcLCu3y30bloQQfyWNVIhG28MjMDL0bPppTC', '5', NULL, 'on', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0945545645', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2024-11-05 15:31:23', '2024-11-05 15:31:23', NULL, 'Khanhhoai83@gmail.com', NULL, NULL),
 (837, NULL, NULL, 'NGUYỄN THỊ LY LY', 'D0917', '0986915414', '0', '0', '0', '$2y$10$Rb/rKx/JjvwXcZjDdNENCekMhkebbl9rLZtl5MdiyWYlUpSTLm4N2', '5', NULL, 'on', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0986915414', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2024-11-05 15:31:23', '2024-11-05 15:31:23', NULL, 'Lyly87dn@gmail.com', NULL, NULL),
 (838, NULL, NULL, 'ĐINH THỊ ĐOAN HƯƠNG', 'F0918', '0987099086', '0', '0', '0', '$2y$10$lR6AJ3iU.8s.seLjKBz7JOyN3Gy7N7V5N7CFlD2w7wBPW2bryYsW.', '5', NULL, 'on', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0987099086', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2024-11-05 15:31:23', '2024-11-05 15:31:23', NULL, 'dinhdoanhuong@gmail.com', NULL, NULL),
-(839, NULL, NULL, 'NGUYỄN THỊ MAI THANH', 'D0919', '0905328200', '0', '0', '0', '$2y$10$/nk0DgW.UFLqOL0mO5PzzOkSF0Wj90FceLr6HnA/dO8DCpRFK9LLC', '5', NULL, 'on', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0905328200', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2024-11-05 15:31:23', '2024-11-05 15:31:23', NULL, 'maithanhvbaphuocson@gmail.com', NULL, NULL);
+(839, NULL, NULL, 'NGUYỄN THỊ MAI THANH', 'D0919', '0905328200', '0', '0', '0', '$2y$10$/nk0DgW.UFLqOL0mO5PzzOkSF0Wj90FceLr6HnA/dO8DCpRFK9LLC', '5', NULL, 'on', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0905328200', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2024-11-05 15:31:23', '2024-11-05 15:31:23', NULL, 'maithanhvbaphuocson@gmail.com', NULL, NULL),
+(840, NULL, NULL, 'ewr', NULL, NULL, '0', '1000', '1000', '$2y$10$jlfJgLM5S02tiQ2g0vL6k.hHJRAXTQWfZpFVgEBt6ZVhLvPzp//Im', '3', NULL, 'on', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '1MpRORYxWFfbl1iyLtWABBNSTj6Ymrry6ikidqV0rPd61FPmknNhFcHcD08O', NULL, '2024-12-02 16:20:11', '2024-12-02 16:20:11', NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -8321,7 +8323,8 @@ INSERT INTO `user_course` (`id`, `user_id`, `course_id`, `app_id`, `video_id`, `
 (422, '829', 37, 0, 0, NULL, 0, NULL, 'course', 0, '2024-11-29 07:51:51', '2024-11-29 07:51:51'),
 (423, '1', 38, 0, 0, NULL, 0, NULL, 'course', 0, '2024-11-29 07:53:22', '2024-11-29 07:53:22'),
 (424, '1', 34, 0, 105, '500', 0, '502', 'video', 1, '2024-12-02 09:08:34', '2024-12-02 08:12:57'),
-(425, '1', 38, 0, 105, '0', 0, '0', 'video', 1, '2024-12-02 08:48:26', '2024-12-02 08:48:26');
+(425, '1', 38, 0, 105, '0', 0, '0', 'video', 1, '2024-12-02 08:48:26', '2024-12-02 08:48:26'),
+(426, '840', 38, 0, 105, '0', 0, '0', 'video', 1, '2024-12-02 16:20:11', '2024-12-02 16:20:11');
 
 -- --------------------------------------------------------
 
@@ -10475,7 +10478,7 @@ CREATE TABLE `video` (
 --
 
 INSERT INTO `video` (`id`, `title`, `title_short`, `des`, `url_video`, `id_youtube`, `source`, `orderby`, `name_video`, `img`, `lesson_id`, `url`, `point_knowledge`, `point_deepview`, `content`, `user_id`, `course_id`, `index_meta`, `title_seo`, `des_seo`, `key_seo`, `status`, `pin`, `view`, `created_at`, `updated_at`) VALUES
-(105, 'Đừng vội tinh', NULL, NULL, NULL, NULL, 'upload', 1, '2. Đừng Vội Tin - V2.mp4', NULL, NULL, NULL, '0', '0', NULL, 1, 38, NULL, NULL, NULL, NULL, 'on', NULL, '19', '2024-12-02 08:41:57', '2024-12-02 09:45:48');
+(105, 'Đừng vội tin', NULL, NULL, NULL, NULL, 'upload', 1, 'v1.mp4', NULL, NULL, NULL, '0', '0', NULL, 1, 38, NULL, NULL, NULL, NULL, 'on', NULL, '6412', '2024-12-02 08:41:57', '2024-12-02 17:59:11');
 
 -- --------------------------------------------------------
 
@@ -10904,7 +10907,7 @@ ALTER TABLE `learning_roadmap_lesson`
 -- AUTO_INCREMENT for table `likes`
 --
 ALTER TABLE `likes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `menu`
@@ -10994,13 +10997,13 @@ ALTER TABLE `tinh`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=840;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=841;
 
 --
 -- AUTO_INCREMENT for table `user_course`
 --
 ALTER TABLE `user_course`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=426;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=427;
 
 --
 -- AUTO_INCREMENT for table `user_point`

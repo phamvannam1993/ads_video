@@ -2,11 +2,7 @@
 @section('content')
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-6 login-cay">
-                <div style="height: 100%; display: flex;    align-items: center;">
-                    <img src="{{asset('theme/bg-login.png')}}" class="w-100">
-               </div>
-            </div>
+
             <div class="col-md-4">
                 <div class="bg-white-main mt-5">
                     <form class="form-signin" action="{{asset('auth/login')}}" method="POST">

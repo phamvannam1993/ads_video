@@ -36,13 +36,9 @@ class LoginController extends Controller
 
 
     public function get_login(Request $request){
-        if (Auth::check()) {
-            // nếu đăng nhập thàng công thì
-            return redirect('admin/dashboard');
-        } else {
-            $title = 'Đăng ký';
-            return view('login');
-        }
+        $title = 'Đăng nhập';
+
+        return view('login',[ 'title'=>$title]);
     }
 
 
@@ -54,22 +50,7 @@ class LoginController extends Controller
         ];
 
         if (Auth::attempt($login)) {
-            // check insight
-
-
-            if(Auth::user()->user_type_id == 1){
-                return redirect('');
-            }else{
-                if(Auth::user() -> insight != 'on'){
-                    return redirect('form/insight');
-                }
-            }
-            $back = $request ->back;
-            if($back){
-                return redirect($back);
-            }else{
-                return redirect('');
-            }
+            return redirect('');
 
 
         } else {

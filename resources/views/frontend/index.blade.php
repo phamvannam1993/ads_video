@@ -32,8 +32,8 @@
     <link rel="stylesheet" href="{{ asset('style/timepicker/timepicker.css') }}">
     <link rel="stylesheet" href="{{ asset('style/datepicker/datepicker.min.css') }}">
     <script src="{{asset('style/datepicker/datepicker.min.js')}}"></script>
-    
- 
+
+
     <style>
         @font-face {
             font-family: SVN-Volte-Rounded-Regular;
