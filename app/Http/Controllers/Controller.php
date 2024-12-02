@@ -95,7 +95,7 @@ class Controller extends BaseController
         $video_id =  $video->id;
 
         $time_view = M_user_course::where('video_id',$video_id)->where('user_id', Auth::user()->id)->where('type','video')->first();
-        
+
         if($time_view){
             $time_view = $time_view->time;
         }else{
@@ -286,7 +286,7 @@ class Controller extends BaseController
         if($video == ''){return 'Link không tồn tại';}
 
         $question_list = M_question::where('video_id',$video_id)->whereIn('question_type',['essay','choice'])->orderby('id','asc')->get()->groupBy(['time_display']);
-        $question_button_list = M_question::where('video_id',$video_id)->where('question_type','button')->orderby('id','asc')->get();
+       $question_button_list = M_question::where('video_id',$video_id)->where('question_type','button')->orderby('id','asc')->get();
         $video_relate = M_video::where('course_id',$video->course_id)->where('id','!=',$video_id)->where('status','on')->get();
         $comment_list = M_comment::where('video_id',$video->id)->where('parent_id',0)->where('status','on')->orderby('id','desc')->paginate(20);
         // $point = M_user_point::where('user_id',Auth::user()->id)->where('video_id',$video->id)->where('new','true')->get();
