@@ -1,0 +1,54 @@
+.bg-blue {
+    background-color: #0090da;
+}
+.navbar-blue .navbar-nav .nav-link {
+    color: rgba(255, 255, 255) !important;
+}
+.navbar-brand{
+    color: #fff;
+}
+.navbar-brand:hover {
+    color: #fff;
+}
+.cursor {
+    cursor: pointer;
+}
+.button_action {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    background-color: #45aeef;
+    z-index: 9;
+}
+
+a {
+    text-decoration: none;
+}
+.row-question-active {
+    background-color: #cce0ff;
+    border-radius: 5px;
+}
+.row-question {
+   padding: 10px;
+   border-bottom: 1px solid #cce0ff;
+}
+/* .table-container {
+    overflow-x: scroll;
+ 
+}
+
+.table-container tbody {
+    display: block;
+    height: 500px;
+    overflow: auto;
+}
+
+
+.table-container thead, tbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed; 
+}
+.table-container thead {
+    width: calc( 100% - 1em ) 
+} */  

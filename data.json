@@ -1,0 +1,95 @@
+{
+  "NameApp": "",
+  "status": "",
+  "post": 
+  [
+    {
+      "namevideo": "video1",
+      "urlvideo": "",
+      "numberbai": "",
+      "data": 
+      [
+        {
+          "timestop": 5,        
+          "question": 
+           [
+            {
+              "id":"cau1",
+              "title": "canhdieu.lop2.khosachnb.quyen1.tuan1.luyentap1.cau1",
+              "answer": ["1","2","3"],
+              "right_answer":"1",
+            },
+            {
+               "id":"cau2",
+              "title": "canhdieu.lop2.khosachnb.quyen1.tuan1.luyentap1.cau1",
+              "answer": ["1","2","3"],
+              "right_answer":"1",
+            }
+           ]
+        },
+        {
+          "timestop": 10,        
+          "question": 
+           [
+            {
+              "id":"cau1",
+              "title": "canhdieu.lop2.khosachnb.quyen1.tuan1.luyentap1.cau1",
+              "answer": ["1","2","3"],
+              "right_answer":"1",
+            },
+            {
+               "id":"cau2",
+              "title": "canhdieu.lop2.khosachnb.quyen1.tuan1.luyentap1.cau1",
+              "answer": ["1","2","3"],
+              "right_answer":"1",
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "namevideo": "video2",
+      "urlvideo": "",
+      "numberbai": "",
+      "data": 
+      [
+        {
+          "timestop": 5,        
+          "question": 
+           [
+            {
+              "id":"cau1",
+              "title": "canhdieu.lop2.khosachnb.quyen1.tuan1.luyentap1.cau1",
+              "answer": ["1","2","3"],
+              "right_answer":"1",
+            },
+            {
+               "id":"cau2",
+              "title": "canhdieu.lop2.khosachnb.quyen1.tuan1.luyentap1.cau1",
+              "answer": ["1","2","3"],
+              "right_answer":"1",
+            }
+           ]
+        },
+        {
+          "timestop": 10,        
+          "question": 
+           [
+            {
+              "id":"cau1",
+              "title": "canhdieu.lop2.khosachnb.quyen1.tuan1.luyentap1.cau1",
+              "answer": ["1","2","3"],
+              "right_answer":"1",
+            },
+            {
+               "id":"cau2",
+              "title": "canhdieu.lop2.khosachnb.quyen1.tuan1.luyentap1.cau1",
+              "answer": ["1","2","3"],
+              "right_answer":"1",
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
