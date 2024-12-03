@@ -64,6 +64,10 @@
             src: url('{{asset("style/font/AvoItalic.ttf")}}');
         }
     </style>
+    <!-- fb share  -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v21.0&appId=3322127544688365"></script>
+     <!-- fb share  -->
 </head>
 <body class="  " >
 
@@ -139,12 +143,15 @@
                         {{-- like  --}}
                         <div class="like-mod">
                             <div class="row">
-                                <div class="col-6">
+                                <div class="col-4">
                                     <div class="div-flex">
                                         687{{$video->view}} Lượt xem
                                     </div>
                                 </div>
-                                <div class="col-6  justify-content-end">
+                                <div class="col-4 text-center">
+                                        <div class="fb-share-button" data-href="{{asset('')}}" data-layout="" data-size=""><a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fqcv.consangtao.vn%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Chia sẻ</a></div>
+                                 </div>
+                                <div class="col-4  justify-content-end">
                                     @include('frontend/video/like_and_star')
                                 </div>
                             </div>
