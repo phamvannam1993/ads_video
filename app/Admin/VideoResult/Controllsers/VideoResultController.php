@@ -8,7 +8,9 @@ use App\Model\M_student_group;
 use App\Model\M_user_course;
 use App\Model\M_user_student_group;
 use App\Model\M_user_point;
+use App\Model\M_question;
 use App\Model\M_course;
+use App\Model\M_video;
 
 use Illuminate\Database\Eloquent\Model;
 use Auth;
@@ -21,7 +23,7 @@ class VideoResultController extends Controller {
         //danh sach danh muc
         $course_list = M_course::get();
         $user_type = M_user_type::where('type','student')->first();
-         $sort = $request->sort;
+        $sort = $request->sort;
         $sort_type = $request->sort_type;
 
         if($request->sort){
@@ -59,11 +61,13 @@ class VideoResultController extends Controller {
     public function get_result(Request $request){
         $this->authorize('post_view');
         $user_id = $request->user_id;
+        $course_id = $request->course_id;
+        $video = M_video::where('course_id',$course_id)->first();
         $student = User::where('id',$user_id)->first();
-        $student_point = M_user_point::where('user_id', $user_id)->paginate(50);
+        $question_list = M_question::where('video_id', $video->id)->paginate(50);
         
  
-        return view('VideoResult::result',[ 'student_point'=> $student_point, 'student' => $student,'title'=>'Danh sách đăng ký']);
+        return view('VideoResult::result',['user_id' => $user_id, 'video_id' => $video->id, 'question_list'=> $question_list,'course_id' => $course_id, 'student' => $student,'title'=>'Câu trả lời: '.$student->name]);
     }
 
     public function del_student(Request $request){

@@ -6,7 +6,7 @@
     @include('admin/alert')
     <!-- Main content -->
     <section class="content">
-  
+        <a href="{{asset('admin/video_result?course_id='.$course_id)}}" class="btn btn-sm btn-primary">Quay lại</a>
 
         <div class="text-danger">
              <div class="alert_success"></div>
@@ -22,59 +22,90 @@
                                 <tr>
                                     <th>STT</th>
                                     <th>
-
-                                          Câu hỏi
-                                     </th>
-                                    <th>
                                         Loại
+                                    </th>
+                                    <th>
+                                        Câu hỏi
                                     </th>
                                     <th>
                                         Trả lời
                                     </th>
-                                     
-                                    <th class="text-center">
-                                         Đúng / Sai
-                                    </th>
+                                   
                                     <th class="text-center">
                                         Điểm
                                     </th>
+                                    <th class="text-center">
+                                       Ngày
+                                    </th>
                                 </tr>
-                                @if(count($student_point) != 0)
-                                @foreach($student_point as $key => $val)
+                                @if(count($question_list) != 0)
+                                @foreach($question_list as $key => $val)
                                 <tr>
                                     <td>{{$key+1}}</td>
-
+                                  
                                     <!-- cot tieu de -->
                                     <td class="">
-                                        <?php 
-                                            $question = App\Model\M_question::where('id', $val->question_id)->first();
-                                            $question_name = '';
-                                            if($question){
-                                                $question_name = $question->name;
-                                            }
-                                        ?>
-                                        {{$question_name}}
+                                         <b>{{$val->type}}</b>
                                     </td>
+                                   
                                     <td class="">
-                                       {{$val->email}}
-                                   </td>
-                                    <td class="">
-                                       {{$val->email_2}}
-                                   </td>
+                                        <div>{{$val->name}}</div>
+                                        
+                                        <div>
+                                            <?php 
+                                                $answer_list = App\Model\M_answer::where('question_id',  $val->id)->get();
+                                            ?>
+                                            @if($val->question_type == 'choice')
+                                                @foreach($answer_list as $an)
+                                                    <div>
+                                                        - {{$an->name}}
+                                                        @if($an->right_answer == 'true')
+                                                        (Câu đúng)
+                                                        @endif
+                                                    </div>
+                                                @endforeach
+                                            @endif
+                                        </div>
+                                    </td>
+                                    <!-- cau tra loi  -->
+                                    <td>
+                                        
+                                            <?php 
+                                                $user_point_list = App\Model\M_user_point::where('question_id', $val->id)->get();
+                                                foreach($user_point_list as $ky => $upl){
+                                                    $answer_name_where =  $answer_list->where('id', $upl->answer_id)->first();
+                                                    if(isset($answer_name_where->name)){
+                                                    ?>
+                                                        <div>
+                                                            Lần {{$ky+1}}: {{$answer_name_where->name}}
+                                                            
+                                                            @if($upl->right_anwser == 'true')
+                                                                (Câu đúng)  | 
+                                                               
+                                                                Điểm: {{$upl->point_knowledge}}
+                                                            @endif
+                                                        </div>
+                                                    <?php
+                                                    }
+                                                }
+                                                
+                                            ?>
+                                    </td>
+                                    <td>
+                                      
+                                    </td>
                                     
-                                    <!-- cot ngay dang  -->
+                        
                                     <td class="text-center">
+                                         
+                                    </td>
+                                     <!-- cot ngay dang  -->
+                                     <td class="text-center">
                                         <?php
                                             $date = date_create($val -> created_at);
                                             echo date_format($date,'d/m/Y').'<br />';
                                             echo date_format($date,'H:i:s');
                                         ?>
-                                    </td>
-                                    <td class="text-center">
-                                       <a href="{{asset('admin/video_result/result?user_id='.$val->id)}}">Kết quả</a>
-                                    </td>
-                                    <td class="text-center">
-                                         
                                     </td>
                                  </tr>
 
@@ -92,7 +123,7 @@
                     </div>
                     <!-- /.box-body -->
                     <div class="box-footer clearfix">
-                        {{$student_point->appends(request()->input()) ->links()}}
+                        {{$question_list->appends(request()->input()) ->links()}}
                     </div>
                     <script language="JavaScript">
                         function toggle(source) {

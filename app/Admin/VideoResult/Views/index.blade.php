@@ -154,6 +154,7 @@
                                             </a>
                                     </th>
                                     <th class="text-center">Câu trả lời</th>
+                                    <th class="text-center">Điểm</th>
                                     <th class="text-center">Sửa</th>
 
                                 </tr>
@@ -182,7 +183,11 @@
                                         ?>
                                     </td>
                                     <td class="text-center">
-                                       <a href="{{asset('admin/video_result/result?user_id='.$val->id)}}">Kết quả</a>
+                                       <a href="{{asset('admin/video_result/result?course_id='.$course_id.'&user_id='.$val->id)}}">Kết quả</a>
+                                    </td>
+                                    <td class="text-center">
+                                        <div>Điểm hiểu biết: {{$val->point_knowledge}}</div>
+                                        <div>Điểm chọn: {{$val->point_deepview}}</div>
                                     </td>
                                     <td class="text-center">
                                         <a target="_blank" href="{{asset('admin/user/edit/'.$val->id.'?type_id=5&back=admin/student?course_id='.$course_id)}}" class="btn btn-sm btn-primary">Sửa</a>

@@ -154,8 +154,8 @@ class Controller extends BaseController
         $user -> name = $request -> name;
         $user -> tel = $request -> tel;
         $user -> status = 'on';
-        $user -> point_knowledge = 10;
-        $user -> point_deepview = 10;
+        $user -> point_knowledge = 0;
+        $user -> point_deepview = 0;
 
         $user -> save();
 
