@@ -11,7 +11,7 @@
                 var user_id = '{{ Auth::user()->id }}';
                 var video_id = '{{ $video->id}}';
 
-                var url = 'http://qcv.consangtao.vn/api/form/like?video_id='+video_id+'&user_id='+user_id;
+                var url = 'https://qcv.consangtao.vn/api/form/like?video_id='+video_id+'&user_id='+user_id;
                 data = {
                     _token: '{{csrf_token()}}',
                     user_id: user_id,
@@ -29,7 +29,7 @@
             $(document).ready(function(){
                 var user_id = '{{ Auth::user()->id }}';
                 var video_id = '{{ $video->id}}';
-                var url = 'http://qcv.consangtao.vn/api/form/user_like?video_id='+video_id+'&user_id='+user_id;
+                var url = 'https://qcv.consangtao.vn/api/form/user_like?video_id='+video_id+'&user_id='+user_id;
                 $.get(url,function(result){
                     $('.number_like').html(result.number_like);
                     if(result.user_like == 'true'){
@@ -44,7 +44,7 @@
             $(document).ready(function(){
                 var user_id = '{{ Auth::user()->id }}';
                 var video_id = '{{ $video->id}}';
-                var url = 'http://qcv.consangtao.vn/api/form/user_dislike?video_id='+video_id+'&user_id='+user_id;
+                var url = 'https://qcv.consangtao.vn/api/form/user_dislike?video_id='+video_id+'&user_id='+user_id;
                 $.get(url,function(result){
 
                     var number_dislike = result.number_dislike;
