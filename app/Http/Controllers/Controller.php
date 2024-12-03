@@ -159,9 +159,15 @@ class Controller extends BaseController
 
         $user -> save();
 
+        // dang ky hoc vien 
+        $user_course = new M_user_course;
+        $user_course -> user_id = $user->id;
+        $user_course -> course_id = 38;
+        $user_course -> type = 'auto_regis_course';
+        $user_course -> save();
+
+
         Auth::loginUsingId($user->id, true);
-
-
         return redirect('');
     }
     public function get_regis_ads(){

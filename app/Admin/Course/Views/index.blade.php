@@ -56,8 +56,8 @@
                             <th>Tên</th>
 
                             <th>Media</th>
-                            <!-- <th>Học viên</th>
-                            <th>Câu hỏi / Form</th>
+                            <th>Học viên</th>
+                            <!-- <th>Câu hỏi / Form</th>
                             <th>Lộ trình</th> -->
                             <th></th>
                             <th>id</th>
@@ -93,20 +93,20 @@
                                 </div> -->
                             </td>
                             {{-- hoc vien  --}}
-                            <!-- <td >
+                          <td >
                                 <div>
                                     <a href="{{asset('admin/student?course_id='.$val->id)}}"> Danh sách Học viên</a>
                                 </div>
-                                <div>
+                                <!-- <div>
                                     <a target="_blank" href="{{asset('khoa-hoc/'.$val->id.'/discipline?type_list=attendance')}}"> Điểm danh</a>
                                 </div>
                                 <div>
                                     <a target="_blank" href="{{asset('admin/exercise?course_id='.$val->id.'&type=support')}}"> Hỗ trợ</a>
-                                </div>
+                                </div> -->
 
                             </td>
                             {{-- bai tap  --}}
-                            <td>
+                             <!--  <td>
                                 @foreach($exercise_type_list as $etl)
                                     <div>
                                         <a href="{{asset('admin/exercise?course_id='.$val->id.'&type='.$etl->url)}}">{{$etl->name}}</a>
