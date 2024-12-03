@@ -49,7 +49,7 @@
 
             <div class="collapse navbar-collapse" id="navbarsExample09">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item dropdown mx-2">
+                    <!-- <li class="nav-item dropdown mx-2">
                         <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-circle-play"></i> Quản lý khóa học</a>
                         <ul class="dropdown-menu">
                             
@@ -85,15 +85,15 @@
                                 </a>
                             </li>
                         </ul>
-                    </li>
+                    </li> -->
                     @can('course_view')
  
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{asset('admin/course')}}"  ><i class="fa-solid fa-chalkboard-user"></i> Lớp/Khóa học</a>
+                            <a class="nav-link" href="{{asset('admin/course')}}"  ><i class="fa-solid fa-chalkboard-user"></i> Video</a>
                         </li>
                         
                     @endcan
-                    @can('student_view')
+                    <!-- @can('student_view')
                         <li class="nav-item ">
                             <a class="nav-link" href="{{asset('admin/student')}}">
                                 <i class="fa-solid fa-users"></i> Học viên
@@ -120,7 +120,7 @@
                                 <i class="fa-solid fa-dumbbell"></i> Thử thách
                             </a>
                         </li>
-                    @endcan
+                    @endcan -->
                     {{-- edittor  --}}
                     <!-- <li class="nav-item dropdown mx-2">
                         <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-edit"></i>Tool Editor</a>

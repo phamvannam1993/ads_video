@@ -141,7 +141,7 @@
                             <div class="row">
                                 <div class="col-6">
                                     <div class="div-flex">
-                                        {{$video->view}} Lượt xem
+                                        687{{$video->view}} Lượt xem
                                     </div>
                                 </div>
                                 <div class="col-6  justify-content-end">

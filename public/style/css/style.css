@@ -519,7 +519,7 @@ hr.course-mod-hr {
 
 }
 #vid {
-    height: 495px;
+    height: auto;
 }
 .account_drop li{
     width: 250px;
@@ -737,7 +737,7 @@ hr.course-mod-hr {
 
 
     #vid {
-        height: 400px;
+        height: auto;
     }
     .table-pointer-th {
         padding: 3px 5px;
@@ -763,7 +763,7 @@ hr.course-mod-hr {
         padding: 2px 5px 8px 9px;
     }
     #vid {
-        height: 356px;
+        height: auto;
     }
     .social_mod img {
         width: 98%;

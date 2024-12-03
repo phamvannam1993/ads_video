@@ -150,7 +150,7 @@ class Controller extends BaseController
         $user = new User;
         $user -> email = $request ->tel;
         $user -> password = bcrypt('aiwow@123@');
-        $user -> user_type_id = 3;
+        $user -> user_type_id = 5;
         $user -> name = $request -> name;
         $user -> tel = $request -> tel;
         $user -> status = 'on';

@@ -50,6 +50,10 @@ class LoginController extends Controller
         ];
 
         if (Auth::attempt($login)) {
+            if(Auth::user()->user_type_id == 1){
+                return redirect('admin/dashboard');
+            } 
+            
             return redirect('');
 
 

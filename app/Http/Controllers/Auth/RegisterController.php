@@ -18,8 +18,7 @@ class RegisterController extends Controller
 
 
         $title = 'Đăng ký thành viên';
-
-      return view('register',[ 'title'=>$title]);
+        return view('register',[ 'title'=>$title]);
     }
 
    public function post_register(Request $request){

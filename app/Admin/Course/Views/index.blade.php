@@ -56,9 +56,9 @@
                             <th>Tên</th>
 
                             <th>Media</th>
-                            <th>Học viên</th>
+                            <!-- <th>Học viên</th>
                             <th>Câu hỏi / Form</th>
-                            <th>Lộ trình</th>
+                            <th>Lộ trình</th> -->
                             <th></th>
                             <th>id</th>
                         </tr>
@@ -72,7 +72,9 @@
                                 @endif
                             </td>
                             <td >
-                                <?php echo $val ->name ?>
+                                <a href="{{asset('admin/course/video?course_id='.$val->id)}}">
+                                    <?php echo $val ->name ?>
+                                </a>
                                 <div>
                                     Danh mục:   <?php if(isset( $val ->f_cat)){ echo $val ->f_cat ->name;} ?></a>
                                 </div>
@@ -83,15 +85,15 @@
                                 <div>
                                     <a href="{{asset('admin/course/video?course_id='.$val->id)}}"> Danh sách video</a>
                                 </div>
-                                <div>
+                                <!-- <div>
                                     <a href="{{asset('admin/videoLive?course_id='.$val->id)}}"> Danh sách Video Live</a>
                                 </div>
                                 <div>
                                     <a href="{{asset('admin/slideCourse?course_id='.$val->id)}}"> Danh sách Slide</a>
-                                </div>
+                                </div> -->
                             </td>
                             {{-- hoc vien  --}}
-                            <td >
+                            <!-- <td >
                                 <div>
                                     <a href="{{asset('admin/student?course_id='.$val->id)}}"> Danh sách Học viên</a>
                                 </div>
@@ -116,7 +118,7 @@
                                 <div><a href="{{asset('admin/learningRoadmap/lesson?course_id='.$val->id)}}">Lộ trình</a></div>
                                 
                                 <div><a href="{{asset('admin/course-post?course_id='.$val->id)}}">Bài viết</a></div>
-                            </td>
+                            </td> -->
                             <td>
                                <div class="admin-action">
                                   <!-- trang thai -->
