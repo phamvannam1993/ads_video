@@ -250,7 +250,7 @@
                                                         $('#questionModal_'+ val_time).modal('show');
                                                         player.pause();
                                                         // bat dau tinh thoi gian
-                                                        var counter = 60;
+                                                        var counter = 600000;
                                                         var interval = setInterval(function() {
                                                             counter--;
                                                             // Display 'counter' wherever you want to display it.

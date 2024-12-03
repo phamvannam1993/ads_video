@@ -63,9 +63,9 @@
 
             <div class="question_modal_footer">
                 <div class="row">
-                    <div class="col-md-6 ">
+                    <!-- <div class="col-md-6 ">
                           Thời gian trả lời: <span class="time_display_answer time_display_answer-{{$time_display}}" ></span>
-                    </div>
+                    </div> -->
                     <div class="col-md-6 text-end">
                         <button type="button" class="btn btn-primary button_reply button_reply_{{$question->id}} rounded-pill px-4  fw-bold" data-questionModal="questionModal_{{$time_display}}" data-question_id="{{$question->id}}" data-question_type="{{$question->question_type}}">Tiếp theo</button>
                      </div>
