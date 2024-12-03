@@ -80,7 +80,7 @@
                     <div class="text-center">
                         @if(Auth::user())
                             <div class="auth-name color-main ">
-                                <h4>Xin chào: {{Auth::user()->name}}</h4>
+                                <h4>Xin chào bạn</h4>
                             </div>
                         @endif
                     </div>
@@ -296,10 +296,7 @@
                                         });
 
                                         // cam tua video
-
                                         previousTime = time_view_db;
-                                        console.log(previousTime);
-
                                         player.addEventListener('timeupdate', function (evt) {
                                             if (!player.seeking) {
                                                 previousTime = Math.max(previousTime, player.currentTime);
@@ -307,14 +304,14 @@
                                         }, false);
 
                                         player.addEventListener('seeking', function (evt) {
-                                            // console.log('seeking', player.currentTime, previousTime);
-                                            if (player.currentTime > previousTime) {
+                                             if (player.currentTime > previousTime) {
                                                 player.currentTime = previousTime;
-                                                // console.log('reset time to ', player.currentTime);
-                                            }
+                                             }
                                         }, true);
-
-
+                                        // khi xem het video 
+                                        player.addEventListener("ended", function() {
+                                            $('#end_Modal').modal('toggle');
+                                        });
 
                                     }
                                 })
@@ -461,10 +458,49 @@
         @endif
 
 
-
-
     </div>
-    <div class="modal fade" id="noti_Modal" tabindex="-1" aria-labelledby="noti_ModalLabel" aria-hidden="true" data-bs-backdrop="static">
+        <!-- modau cau hoi  -->
+        <div class="modal fade" id="end_Modal" tabindex="-1" aria-labelledby="end_ModalLabel" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div>
+                            <h4>Vui lòng điền thông tin để xem kết quả</h4>
+                            <form class="form-signin" action="{{asset('regis-ads')}}" method="POST" class="p-3">
+                                <input type="hidden" name="_token" value="{{csrf_token()}}">
+                                 @include('alert')
+
+                                <div>
+                                    <div class=" title-main text-center" style="color: #1D7A92;">
+                                        <h4>Điền thông tin của bạn</h4>
+                                    </div>
+
+
+                                    <div class="form-group mt-2">
+                                        <label class=" mb-1"><img src="{{ asset('theme/user.svg') }}" height="20px"> Họ và tên</label>
+                                        <input name="name" type="text" class="form-control form-control-lg rounded-pill" required>
+                                    </div>
+                                    <div class="form-group mt-2">
+                                        <label class=" mb-1"><img src="{{ asset('theme/user.svg') }}" height="20px">Số điện thoại</label>
+                                        <input name="tel" maxlength="10" minlength="10" type="number" class="form-control form-control-lg rounded-pill" required>
+                                    </div>
+                                </div>
+
+ 
+
+                            </form>
+                        </div>
+                    </div>
+                    <div class="modal-footer text-center">
+                        <a href="{{url()->current()}}" class="btn btn-secondary" >Đóng</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- mod al cua hoi  -->
+        <div class="modal fade" id="noti_Modal" tabindex="-1" aria-labelledby="noti_ModalLabel" aria-hidden="true" data-bs-backdrop="static">
             <div class="modal-dialog">
                 <div class="modal-content">
 

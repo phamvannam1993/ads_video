@@ -83,8 +83,30 @@ class Controller extends BaseController
     }
 
     public function get_home(){
+       $uid = $this->gen_uuid();
+
         if(!Auth::user()){
-            return redirect('regis-ads');
+            $user = new User;
+            $user -> email = $uid;
+            $user -> password = bcrypt('aiwow@123@');
+            $user -> user_type_id = 5;
+            $user -> name = '';
+            $user -> tel = '';
+            $user -> status = 'on';
+            $user -> point_knowledge = 0;
+            $user -> point_deepview = 0;
+
+            $user -> save();
+
+            // dang ky hoc vien 
+            $user_course = new M_user_course;
+            $user_course -> user_id = $user->id;
+            $user_course -> course_id = 38;
+            $user_course -> type = 'auto_regis_course';
+            $user_course -> save();
+
+
+            Auth::loginUsingId($user->id, true);
         }
         $course_id =  38;
         $course = M_course::where('id',$course_id)->first();
@@ -145,9 +167,34 @@ class Controller extends BaseController
        return view('frontend/ads',['time_view' =>$time_view, 'course' =>$course, 'question_list' => $question_list,'comment_list' =>$comment_list,  'question_button_list' =>$question_button_list,  'video_relate'=>$video_relate,  'title'=>$title,'key'=>$key,'des'=>$des,  'video' =>$video]);
     }
 
+    public function gen_uuid() {
+        return sprintf( '%04x%04x-%04x-%04x-%04x-%04x%04x%04x',
+            // 32 bits for "time_low"
+            mt_rand( 0, 0xffff ), mt_rand( 0, 0xffff ),
+    
+            // 16 bits for "time_mid"
+            mt_rand( 0, 0xffff ),
+    
+            // 16 bits for "time_hi_and_version",
+            // four most significant bits holds version number 4
+            mt_rand( 0, 0x0fff ) | 0x4000,
+    
+            // 16 bits, 8 bits for "clk_seq_hi_res",
+            // 8 bits for "clk_seq_low",
+            // two most significant bits holds zero and one for variant DCE1.1
+            mt_rand( 0, 0x3fff ) | 0x8000,
+    
+            // 48 bits for "node"
+            mt_rand( 0, 0xffff ), mt_rand( 0, 0xffff ), mt_rand( 0, 0xffff )
+        );
+    }
+
 
     public function post_regis_ads(Request $request){
-        $user = new User;
+        if(!Auth::user()){
+            return redirect('')->width('alert','Bạn chưa đăng nhập');
+        }
+        $user = User::where('id',Auth::user()->id)->first();
         $user -> email = $request ->tel;
         $user -> password = bcrypt('aiwow@123@');
         $user -> user_type_id = 5;
@@ -157,18 +204,8 @@ class Controller extends BaseController
         $user -> point_knowledge = 0;
         $user -> point_deepview = 0;
 
-        $user -> save();
-
-        // dang ky hoc vien 
-        $user_course = new M_user_course;
-        $user_course -> user_id = $user->id;
-        $user_course -> course_id = 38;
-        $user_course -> type = 'auto_regis_course';
-        $user_course -> save();
-
-
-        Auth::loginUsingId($user->id, true);
-        return redirect('');
+ 
+        return redirect('#result');
     }
     public function get_regis_ads(){
 
