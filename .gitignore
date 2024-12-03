@@ -5,7 +5,6 @@
 /public/media/4/video
 /public/editor
 /public/storage
-/storage
 /vendor
 .env
 .phpunit.result.cache
