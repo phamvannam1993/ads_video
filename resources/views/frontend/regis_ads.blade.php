@@ -21,7 +21,7 @@
                             </div>
                             <div class="form-group mt-2">
                                 <label class=" mb-1"><img src="{{ asset('theme/user.svg') }}" height="20px">Số điện thoại</label>
-                                <input name="number" maxlength="10" minlength="10" type="text" class="form-control form-control-lg rounded-pill" required>
+                                <input name="tel" maxlength="10" minlength="10" type="number" class="form-control form-control-lg rounded-pill" required>
                             </div>
                         </div>
 

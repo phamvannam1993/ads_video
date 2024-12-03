@@ -86,7 +86,7 @@ class Controller extends BaseController
         if(!Auth::user()){
             return redirect('regis-ads');
         }
-     $course_id =  38;
+        $course_id =  38;
         $course = M_course::where('id',$course_id)->first();
 
         $video = M_video::where('course_id', $course_id)->first();

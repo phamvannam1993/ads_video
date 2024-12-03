@@ -21,7 +21,7 @@
                                 <div class="row">
                                     @if(isset($question -> F_answer_multiple))
                                         @foreach($question->F_answer_multiple as $key_ac => $answer)
-                                            <div class="col-md-6">
+                                            <div class="col-12">
 
                                                 <div class="form-check">
                                                     <input class="form-check-input reply reply-choice" @if($key_ac == 0) checked @endif  type="radio" name="anwser_choice_{{$question->id}}" data-question_id="{{$question->id}}" data-question_type="{{$question->question_type}}" value="{{$answer->id}}" id="flexRadio_{{$answer->id}}">

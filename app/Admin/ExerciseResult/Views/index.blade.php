@@ -35,8 +35,7 @@
                                 <thead>
                                     <tr>
                                         <th>STT</th>
-                                        <th>Ảnh</th>
-                                        <th>Học viên</th>
+                                         <th>Học viên</th>
                                         @foreach($exercise_list as $key => $b)
                                             <th class="text-center">{{$b->name}} <br /> @if($b->deadline){{$b->deadline}}@else{{'Cập nhật'}}@endif</th>
                                         @endforeach
@@ -47,13 +46,7 @@
                                         <tr>
                                             <td class="">{{$key_w+1}}</td>
 
-                                            <td>
-                                                @if($val->F_user->img)
-                                                    <img height="30px" src="{{asset('media/'.$val->user_id.'/img/avatar/'.$val->F_user->img)}}" />
-                                                @else
-                                                    <img height="30px" src="{{asset('media/no-avatar.png')}}" />
-                                                @endif
-                                            </td>
+                                         
                                             <td class="" >
                                                 <?php echo $val -> f_user ->name ?>
                                             </td>

@@ -1,4 +1,4 @@
-<?php namespace App\Admin\Student\Controllers;
+<?php namespace App\Admin\VideoResult\Controllers;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -7,13 +7,14 @@ use App\Model\M_user_type;
 use App\Model\M_student_group;
 use App\Model\M_user_course;
 use App\Model\M_user_student_group;
+use App\Model\M_user_point;
 use App\Model\M_course;
 
 use Illuminate\Database\Eloquent\Model;
 use Auth;
 use DB;
 
-class StudentController extends Controller {
+class VideoResultController extends Controller {
 
     public function index(Request $request){
         $this->authorize('post_view');
@@ -51,10 +52,18 @@ class StudentController extends Controller {
             return $this->get_export($student_list, $request->course_id);
         }
         
-        $student_group_list = M_student_group::where('course_id',$request->course_id )->get();
+ 
+        return view('VideoResult::index',[  'sort' => $sort, 'sort_type' => $sort_type, 'g_filter' => $g_filter, 'course_filter' => $course_filter, 'course_list' =>$course_list,'course_id' => $request->course_id,  'search'=>$request->search, 'display'=>$request->display, 'student_list' => $student_list,'title'=>'Danh sách đăng ký']);
+    }
 
-        return view('Student::index',['student_group_list' => $student_group_list, 'sort' => $sort, 'sort_type' => $sort_type, 'g_filter' => $g_filter, 'course_filter' => $course_filter, 'course_list' =>$course_list,'course_id' => $request->course_id,  'search'=>$request->search, 'display'=>$request->display, 'student_list' => $student_list,'title'=>'Danh sách học viên']);
-
+    public function get_result(Request $request){
+        $this->authorize('post_view');
+        $user_id = $request->user_id;
+        $student = User::where('id',$user_id)->first();
+        $student_point = M_user_point::where('user_id', $user_id)->paginate(50);
+        
+ 
+        return view('VideoResult::result',[ 'student_point'=> $student_point, 'student' => $student,'title'=>'Danh sách đăng ký']);
     }
 
     public function del_student(Request $request){
@@ -116,7 +125,7 @@ class StudentController extends Controller {
             );
         }
          
-       return view('Student::export',['student_list'=>$student_list,'data'=>$data]);
+       return view('VideoResult::export',['student_list'=>$student_list,'data'=>$data]);
      }
 
     public function get_add_group(Request $request) {

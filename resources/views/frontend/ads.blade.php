@@ -341,8 +341,8 @@
                 $('.button_reply').click(function(){
                     // kiem tra xem da tra loi dung chua
                     var check_answer_right = $(this).attr('data-answer_action');
-                    // neu tra loi dung tat modal
-                    if(check_answer_right == 'true'){
+                    // cho ca true va false qua 
+                    if(check_answer_right == 'true' || check_answer_right == 'false'){
                         var question_modal = $(this).attr('data-questionModal');
                         $('#'+question_modal).modal('hide');
                         var player = document.getElementById("vid");

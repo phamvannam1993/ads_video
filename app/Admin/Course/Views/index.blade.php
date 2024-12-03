@@ -56,9 +56,8 @@
                             <th>Tên</th>
 
                             <th>Media</th>
-                            <th>Học viên</th>
-                            <!-- <th>Câu hỏi / Form</th>
-                            <th>Lộ trình</th> -->
+                            <th>Kết quả</th>
+                           
                             <th></th>
                             <th>id</th>
                         </tr>
@@ -85,40 +84,16 @@
                                 <div>
                                     <a href="{{asset('admin/course/video?course_id='.$val->id)}}"> Danh sách video</a>
                                 </div>
-                                <!-- <div>
-                                    <a href="{{asset('admin/videoLive?course_id='.$val->id)}}"> Danh sách Video Live</a>
-                                </div>
-                                <div>
-                                    <a href="{{asset('admin/slideCourse?course_id='.$val->id)}}"> Danh sách Slide</a>
-                                </div> -->
+                            
                             </td>
                             {{-- hoc vien  --}}
-                          <td >
-                                <div>
-                                    <a href="{{asset('admin/student?course_id='.$val->id)}}"> Danh sách Học viên</a>
-                                </div>
-                                <!-- <div>
-                                    <a target="_blank" href="{{asset('khoa-hoc/'.$val->id.'/discipline?type_list=attendance')}}"> Điểm danh</a>
-                                </div>
-                                <div>
-                                    <a target="_blank" href="{{asset('admin/exercise?course_id='.$val->id.'&type=support')}}"> Hỗ trợ</a>
-                                </div> -->
-
-                            </td>
-                            {{-- bai tap  --}}
-                             <!--  <td>
-                                @foreach($exercise_type_list as $etl)
-                                    <div>
-                                        <a href="{{asset('admin/exercise?course_id='.$val->id.'&type='.$etl->url)}}">{{$etl->name}}</a>
-                                    </div>
-                                @endforeach
-                            </td>
-                            {{-- lo trinh  --}}
                             <td>
-                                <div><a href="{{asset('admin/learningRoadmap/lesson?course_id='.$val->id)}}">Lộ trình</a></div>
-                                
-                                <div><a href="{{asset('admin/course-post?course_id='.$val->id)}}">Bài viết</a></div>
-                            </td> -->
+                                <div>
+                                    <a href="{{asset('admin/video_result?course_id='.$val->id)}}"> Kết quả đăng ký</a>
+                                </div>
+                              
+                            </td>
+                            
                             <td>
                                <div class="admin-action">
                                   <!-- trang thai -->
