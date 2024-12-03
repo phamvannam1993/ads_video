@@ -14,6 +14,11 @@
                             <div class=" title-main text-center" style="color: #1D7A92;">
                                 <h4>Điền thông tin của bạn</h4>
                             </div>
+                            <div class="first-tut">
+                                1. CHỌN TỪ KHÓA ở góc dưới <br />
+                                2. Trả lời câu hỏi trắc nghiệm <br />
+                                3. Nhận phần thưởng <br />
+                            </div>
 
                             <div class="form-group mt-2">
                                 <label class=" mb-1"><img src="{{ asset('theme/user.svg') }}" height="20px"> Họ và tên</label>

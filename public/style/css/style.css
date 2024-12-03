@@ -36,6 +36,11 @@ a {
     background: #042638;
 
  }
+ .first-tut {
+    background-color: #E4F5FF;
+    padding: 10px;
+    border-radius: 10px;
+}
 .rounded-start-pill {
     border-radius: 40px 0px  0px 40px !important;
 }
