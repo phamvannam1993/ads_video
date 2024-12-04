@@ -1,9 +1,17 @@
 <div class="div-flex-right-multi video-like-review">
 
     <div class="video-mod-like div-flex">
-        <div class="icon-1 me-1 like pointer"><i class="fa-solid fa-thumbs-up"></i></div>
-        <div class="number_like"></div>
-
+        <div class="icon-1 me-1 like pointer">
+            <img src="{{asset('theme/like.png')}}" style="height: 15px">
+        </div>
+        <div class="number_like" style="margin-right:30px"></div>
+        <img src="{{asset('theme/share.png')}}"   style="cursor:pointer; height:25px" id="share_modal_button">
+        <script>
+            $('#share_modal_button').click(function(){
+                $('#share_Modal').modal('show');;
+                
+            });
+        </script>
     </div>
     @if(Auth::user())
         <script>

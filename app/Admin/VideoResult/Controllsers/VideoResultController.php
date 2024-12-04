@@ -53,7 +53,6 @@ class VideoResultController extends Controller {
         if($request -> export == 'on'){
             return $this->get_export($student_list, $request->course_id);
         }
-        
  
         return view('VideoResult::index',[  'sort' => $sort, 'sort_type' => $sort_type, 'g_filter' => $g_filter, 'course_filter' => $course_filter, 'course_list' =>$course_list,'course_id' => $request->course_id,  'search'=>$request->search, 'display'=>$request->display, 'student_list' => $student_list,'title'=>'Danh sách đăng ký']);
     }

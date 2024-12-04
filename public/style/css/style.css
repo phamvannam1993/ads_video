@@ -9,6 +9,50 @@ body {
 .attendance_list img {
     max-width: 100%;
 }
+.point-modal-title {
+    background: #1C72F3;
+    text-align: center;
+    color: #fff;
+    padding: 10px 0px;
+}
+.point-modal {
+    border: 3px solid #1C72F3;
+    border-radius: 20px;
+    background: #1C72F3;
+}
+.point-modal-title  {
+    border-radius: 20px;
+    font-family: SVN-Volte-Rounded-Bold;
+}
+.point-modal-content {
+    background-color: #fff;
+    border-radius: 20px;
+    height: 80px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-family: SVN-Volte-Rounded-Bold;
+}
+.btn-danger, .btn-primary {
+    border-radius: 30px;
+}
+.btn-warning {
+    border-radius: 30px;
+    font-family: SVN-Volte-Rounded-Bold;
+    background: #FFAF36 !important;
+    color: #fff;
+}
+.mess_end {
+    font-size: 16px;
+    color: #FF9202;
+    font-family: SVN-Volte-Rounded-Bold;
+}
+.btn-light {
+    border: 1.18px solid #DADADA;
+    border-radius: 30px;
+}
 a {
     text-decoration: none;
     font-size: 16px ;
@@ -296,15 +340,7 @@ table.table-pointer {
     border-style: hidden; /* hide standard table (collapsed) border */
     box-shadow: 0 0 0 2px #0057CC ; /* this draws the table border  */
 }
-.table-pointer-number {
-    font-size: 50px;
-    color: #fff;
-    padding-bottom: 10px;
-    font-family: SVN-Volte-Rounded-Bold;
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 3px #0057CC;
-    /* text-shadow: -3px -3px 0 #0057CC, 3px -3px 0 #0057CC, -3px 3px 0 #0057CC, 3px 3px 0 #0057CC; */
-}
+ 
 .button-deep {
     background-color: #E4F5FF;
     padding: 20px 10px;
@@ -333,13 +369,17 @@ table.table-pointer {
     font-family: SVN-Volte-Rounded-Bold;
     border-radius: 10px;
 }
-
+.cursor {
+    cursor: pointer;
+}
 .video-title {
     font-family: SVN-Volte-Rounded-Bold;
     font-size: 30px;
     padding: 10px;
     border-radius: 10px;
-    color: #0057CC;
+    background: linear-gradient(180deg, #0E68EF 0%, #083C89 156.36%);
+    color: #fff;
+    margin: 4px 0px;
 }
 .video-title-techer-name {
     font-size: 20px;
@@ -734,11 +774,7 @@ hr.course-mod-hr {
         margin-top: 19px;
         padding: 7px 10px;
     }
-    .table-pointer-number {
-        padding: 0px;
-        font-size: 40px;
-        -webkit-text-stroke: 2px #0057CC;
-    }
+ 
 
 
     #vid {
@@ -937,10 +973,7 @@ hr.course-mod-hr {
     .video-title {
         font-size: 20px;
     }
-    .table-pointer-number {
-        padding: 0px;
-        font-size: 30px;
-    }
+   
     .table-pointer-th {
 
         padding: 5px;

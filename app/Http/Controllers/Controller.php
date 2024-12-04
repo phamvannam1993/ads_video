@@ -149,7 +149,8 @@ class Controller extends BaseController
         $question_button_list = M_question::where('video_id',$video_id)->where('question_type','button')->orderby('id','asc')->get();
         $video_relate = M_video::where('course_id',$video->course_id)->where('id','!=',$video_id)->where('status','on')->get();
         $comment_list = M_comment::where('video_id',$video->id)->where('parent_id',0)->where('status','on')->orderby('id','desc')->paginate(20);
-        // $point = M_user_point::where('user_id',Auth::user()->id)->where('video_id',$video->id)->where('new','true')->get();
+         
+        $tong_diem = M_question::where('video_id',$video_id)->where('course_id', $course_id)->get()->sum('point_false');
 
         if($video->title_seo == ''){
             $title = $video->title;
@@ -164,7 +165,7 @@ class Controller extends BaseController
         //key
         $key = $video->key_seo;
 
-       return view('frontend/ads',['time_view' =>$time_view, 'course' =>$course, 'question_list' => $question_list,'comment_list' =>$comment_list,  'question_button_list' =>$question_button_list,  'video_relate'=>$video_relate,  'title'=>$title,'key'=>$key,'des'=>$des,  'video' =>$video]);
+       return view('frontend/ads',['tong_diem' => $tong_diem, 'time_view' =>$time_view, 'course' =>$course, 'question_list' => $question_list,'comment_list' =>$comment_list,  'question_button_list' =>$question_button_list,  'video_relate'=>$video_relate,  'title'=>$title,'key'=>$key,'des'=>$des,  'video' =>$video]);
     }
 
     public function gen_uuid() {
@@ -194,18 +195,20 @@ class Controller extends BaseController
         if(!Auth::user()){
             return redirect('')->width('alert','Bạn chưa đăng nhập');
         }
-        $user = User::where('id',Auth::user()->id)->first();
-        $user -> email = $request ->tel;
-        $user -> password = bcrypt('aiwow@123@');
-        $user -> user_type_id = 5;
-        $user -> name = $request -> name;
-        $user -> tel = $request -> tel;
-        $user -> status = 'on';
-        $user -> point_knowledge = 0;
-        $user -> point_deepview = 0;
 
- 
-        return redirect('#result');
+        $user = User::where('id',Auth::user()->id)->first();
+        $mess = '';
+        if($user -> name == ''){
+            $user -> email = $request ->tel;
+            $user -> password = bcrypt('aiwow@123@');
+            $user -> user_type_id = 5;
+            $user -> name = $request -> name;
+            $user -> tel = $request -> tel;
+            $user -> status = 'on';
+            $user -> save();
+            $mess = 'Bạn đã đăng ký thành công';
+        }
+        return redirect('/'.'#result_Modal')->with('alert', $mess);
     }
     public function get_regis_ads(){
 
@@ -237,7 +240,6 @@ class Controller extends BaseController
         if(Auth::user()){
             $check_user_course = M_user_course::where('user_id', Auth::user()->id)->where('course_id', $id)->where('type','course')->first();
         }
-
 
         $key = '';
         if($course->title_seo == ''){
@@ -320,7 +322,7 @@ class Controller extends BaseController
         if($video == ''){return 'Link không tồn tại';}
 
         $question_list = M_question::where('video_id',$video_id)->whereIn('question_type',['essay','choice'])->orderby('id','asc')->get()->groupBy(['time_display']);
-       $question_button_list = M_question::where('video_id',$video_id)->where('question_type','button')->orderby('id','asc')->get();
+        $question_button_list = M_question::where('video_id',$video_id)->where('question_type','button')->orderby('id','asc')->get();
         $video_relate = M_video::where('course_id',$video->course_id)->where('id','!=',$video_id)->where('status','on')->get();
         $comment_list = M_comment::where('video_id',$video->id)->where('parent_id',0)->where('status','on')->orderby('id','desc')->paginate(20);
         // $point = M_user_point::where('user_id',Auth::user()->id)->where('video_id',$video->id)->where('new','true')->get();

@@ -87,37 +87,12 @@
                     {{-- diem kien thuc  --}}
                     <div class="video_button  mt-2">
                         <div class="video-point">
-                            <table class="table-pointer w-100">
-                                <thead>
-                                    <tr >
-                                        <th class="table-pointer-th text-center">Điểm kiến thức</th>
-                                        <th class="table-pointer-th text-center">Điểm tập trung</th>
-                                    </tr>
-                                </thead>
-                                <tbody >
-                                   <tr class="">
-                                        <td class="text-center table-pointer-number point_knowledge">
-                                            @if(Auth::user())
-                                                {{Auth::user()->point_knowledge}}
-                                            @else
-                                                0
-                                            @endif
-                                        </td>
-                                        <td class="text-center table-pointer-number point_deepview">
-                                            @if(Auth::user())
-                                                {{Auth::user()->point_deepview}}
-                                            @else
-                                                0
-                                            @endif
-                                        </td>
-                                   </tr>
-                                </tbody>
-                            </table>
+                            @include('frontend/video/inc_point')   
                         </div>
                         {{-- video  --}}
                         <div class="video-mode">
 
-                            <div class="video-title mt-2 bg-main text-white pl-2">
+                            <div class="video-title ">
                                 {{$video->title}}
                             </div>
                             <div class="video_view">
@@ -143,16 +118,15 @@
                         {{-- like  --}}
                         <div class="like-mod">
                             <div class="row">
-                                <div class="col-4">
+                                <div class="col-6">
                                     <div class="div-flex">
                                         687{{$video->view}} Lượt xem
                                     </div>
                                 </div>
-                                <div class="col-4 text-center">
-                                        <div class="fb-share-button" data-href="{{asset('')}}" data-layout="" data-size=""><a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fqcv.consangtao.vn%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Chia sẻ</a></div>
-                                 </div>
-                                <div class="col-4  justify-content-end">
+                          
+                                <div class="col-6 justify-content-end">
                                     @include('frontend/video/like_and_star')
+                                    
                                 </div>
                             </div>
                         </div>
@@ -296,18 +270,18 @@
                                         });
 
                                         // cam tua video
-                                        previousTime = time_view_db;
-                                        player.addEventListener('timeupdate', function (evt) {
-                                            if (!player.seeking) {
-                                                previousTime = Math.max(previousTime, player.currentTime);
-                                            }
-                                        }, false);
+                                        // previousTime = time_view_db;
+                                        // player.addEventListener('timeupdate', function (evt) {
+                                        //     if (!player.seeking) {
+                                        //         previousTime = Math.max(previousTime, player.currentTime);
+                                        //     }
+                                        // }, false);
 
-                                        player.addEventListener('seeking', function (evt) {
-                                             if (player.currentTime > previousTime) {
-                                                player.currentTime = previousTime;
-                                             }
-                                        }, true);
+                                        // player.addEventListener('seeking', function (evt) {
+                                        //      if (player.currentTime > previousTime) {
+                                        //         player.currentTime = previousTime;
+                                        //      }
+                                        // }, true);
                                         // khi xem het video 
                                         player.addEventListener("ended", function() {
                                             $('#end_Modal').modal('toggle');
@@ -356,6 +330,7 @@
                     var user_id = '{{Auth::user()->id}}';
                     var question_id = $(this).attr('data-question_id');
                     var question_type = $(this).attr('data-question_type');
+                    var time_display = $(this).attr('data-timeDisplay');
                     var video_id = '{{$video->id}}';
                     if(question_type== 'choice'){
                         var answer = $("input[name='anwser_choice_"+question_id+"']:checked").val();
@@ -363,8 +338,6 @@
                     }else if(question_type== 'essay'){
                         var answer = $("input[name='anwser_essay_"+question_id+"']").val();
                     }
-                    console.log(answer)
-
 
                     var url = '{{asset("api/answer-the-question")}}';
                     data = {
@@ -390,16 +363,21 @@
                                     color = 'text-danger';
                                 }
                                 $('.answer_des_'+question_id).html('<p class="'+color+'">'+result.answer_des+'</p>');
+                              
                             }
                             if(result.mess){
                                 $('.result_'+question_id).html('<p class="'+color+'"><b>'+result.mess+'</b></p>');
                             }
-                            if(result.point_knowledge){
-                                $('.point_knowledge').html(result.point_knowledge);
-                            }
+                            if(result.point_knowledge >= 0){
+                           
+                                 $('.point_knowledge').html(result.point_knowledge);
+                             }
 
                             // them thuoc tinh vao nut bam
                             $('.button_reply_'+question_id).attr('data-answer_action', result.result_b );
+                            //an cau hoi 
+                            $('.question_row_'+time_display).css('display','none');
+                            console.log('.question_row_'+time_display);
 
                         }else {
                             alert('Lỗi từ máy tính của bạn, vui lòng kiếm trả lại interner');
@@ -459,44 +437,14 @@
 
 
     </div>
-        <!-- modau cau hoi  -->
-        <div class="modal fade" id="end_Modal" tabindex="-1" aria-labelledby="end_ModalLabel" aria-hidden="true" data-bs-backdrop="static">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-body">
-                        <div>
-                            <h4>Vui lòng điền thông tin để xem kết quả</h4>
-                            <form class="form-signin" action="{{asset('regis-ads')}}" method="POST" class="p-3">
-                                <input type="hidden" name="_token" value="{{csrf_token()}}">
-                                 @include('alert')
+    
+        <!-- modal share -->
+        @include('frontend/video/share_modal')   
+        <!-- modau  xem ket qua  -->
+        @include('frontend/video/result_modal')      
 
-                                <div>
-                                    <div class=" title-main text-center" style="color: #1D7A92;">
-                                        <h4>Điền thông tin của bạn</h4>
-                                    </div>
-
-
-                                    <div class="form-group mt-2">
-                                        <label class=" mb-1"><img src="{{ asset('theme/user.svg') }}" height="20px"> Họ và tên</label>
-                                        <input name="name" type="text" class="form-control form-control-lg rounded-pill" required>
-                                    </div>
-                                    <div class="form-group mt-2">
-                                        <label class=" mb-1"><img src="{{ asset('theme/user.svg') }}" height="20px">Số điện thoại</label>
-                                        <input name="tel" maxlength="10" minlength="10" type="number" class="form-control form-control-lg rounded-pill" required>
-                                    </div>
-                                </div>
-
- 
-
-                            </form>
-                        </div>
-                    </div>
-                    <div class="modal-footer text-center">
-                        <a href="{{url()->current()}}" class="btn btn-secondary" >Đóng</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <!-- modal dang ky -->
+        @include('frontend/video/end_modal')   
 
 
         <!-- mod al cua hoi  -->
@@ -529,7 +477,7 @@
                 </div>
             </div>
         </div>
-        @if(session('alert') or session('alert_error'))
+ 
             <script>
 
                 $(function(){
@@ -541,7 +489,7 @@
 
 
             </script>
-        @endif
+      
 
       <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script> -->
       <script src="{{asset('style/bootstrap-5-1-3/bootstrap.js')}}"></script>

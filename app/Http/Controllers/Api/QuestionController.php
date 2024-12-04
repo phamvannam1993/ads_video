@@ -24,18 +24,7 @@ class QuestionController extends Controller
         $app_id = $request->app_id;
         $user = User::find($user_id);
 
-        if($request -> app == 'on'){
-            $user =  User::where('user_id_app', $user_id) ->first();
-            if(!$user){
-                $user = new User;
-                $user -> user_id_app = $user_id;
-                $user -> password = bcrypt('cst123@123');
-                $user -> user_type_id = 6;
-                $user -> status = 'on';
-                $user -> save();
-            }
-
-        }
+       
 
         $question = M_question::find($question_id);
         $result_b = 'false';
@@ -57,10 +46,10 @@ class QuestionController extends Controller
 
 
             // luu cau tra loi
-             $check_user = M_user_point::where('user_id',$user_id)->where('video_id',$video_id)->where('question_id', $question_id)->where('right_anwser','true')->first();
+            $point_db = M_user_point::where('user_id',$user_id)->where('video_id',$video_id)->where('question_id', $question_id)->first();
             // kiem tra xem user  da tra loi cau hoi ha chua 
-            if($check_user){
-                M_user_point::where('user_id',$user_id)->where('video_id',$video_id)->where('question_id', $question_id)->select('new')->update(['new'=>'false']);
+            if(!$point_db){
+                $point_db = new M_user_point;
             }
             $right_answer = $question->time_display;
 
@@ -70,7 +59,7 @@ class QuestionController extends Controller
                 $result_b = 'false';
             }
 
-            $point_db = new M_user_point;
+           
             $point_db  -> user_id = $user_id;
             $point_db  -> video_id = $video_id;
             $point_db  -> question_id = $question_id;
@@ -85,37 +74,26 @@ class QuestionController extends Controller
             $point_deepview = $user->point_deepview;
 
             //neu user chua tra loi 
-            if(!$check_user){
-                if($result_b == 'true'){
-                    $point_question  = $question -> point_true;
-                    // cong diem
-                    $new_point_deepview = $point_deepview + $point_question;
-                    $user -> point_deepview =  $new_point_deepview;
-                }else{
-                    $point_question  = $question -> point_false;
-                    $new_point_deepview = $point_deepview- $point_question;
-                    if($new_point_deepview < 0){
-                        $new_point_deepview = 0;
-                    }
-                    $user -> point_deepview = $new_point_deepview;
-                }
+           
+            if($result_b == 'true'){
+                $point_question  = $question -> point_true;
+                // cong diem
+                $new_point_deepview = $point_deepview + $point_question;
+                $user -> point_deepview =  $new_point_deepview;
             }else{
-                // neu user tra loi roi bi sai
-                if($check_user -> right_anwser == 'false'){
-                    if($result_b == 'true'){
-                        $point_question  = $question -> point_true;
-                        // cong diem
-                        $new_point_deepview = $point_deepview + $point_question;
-                        $user -> point_deepview =  $new_point_deepview;
-                    }
+                $point_question  = $question -> point_false;
+                $new_point_deepview = $point_deepview- $point_question;
+                if($new_point_deepview < 0){
+                    $new_point_deepview = 0;
                 }
+                $user -> point_deepview = $new_point_deepview;
             }
-
-            if(!$check_user or $check_user->right_anwser == 'false'){
-                $user-> save();
-                $point_db -> point_deepview = $point_question;
-                $point_db ->save();
-            }
+            
+      
+            $user-> save();
+            $point_db -> point_deepview = $point_question;
+            $point_db ->save();
+   
 
             if($result_b == 'true'){
                 $mess_title = '<span class="text-success">Bạn đã chọn từ khóa đúng</span>';
@@ -143,21 +121,6 @@ class QuestionController extends Controller
         $answer = $request->answer;
         $app_id = $request->app_id;
         $user = User::find($user_id);
-
-
-        if($request -> app == 'on'){
-            $user =  User::where('user_id_app', $user_id) ->first();
-            if(!$user){
-                $user = new User;
-                $user -> user_id_app = $user_id;
-                $user -> password = bcrypt('cst123@123');
-                $user -> user_type_id = 6;
-                $user -> status = 'on';
-                $user -> save();
-            }
-
-        }
-
         $question = M_question::find($question_id);
         if(!$question){
             return 'question_id: khong tim thay cau hoi ';
@@ -199,13 +162,17 @@ class QuestionController extends Controller
             }
 
             // luu cau tra loi
-            $check_user = M_user_point::where('user_id',$user_id)->where('video_id',$video_id)->where('question_id', $question_id)->where('right_anwser','true')->first();
-            if($check_user){
-                M_user_point::where('user_id',$user_id)->where('video_id',$video_id)->where('question_id', $question_id)->select('new')->update(['new'=>'false']);
+            $new = 'false';
+            $mess_cong = '';
+            $point_db = M_user_point::where('user_id',$user_id)->where('video_id',$video_id)->where('question_id', $question_id)->first();
+            if(!$point_db){
+                $new = 'true';
+                $point_db = new M_user_point;
             }
              
 
-                $point_db = new M_user_point;
+               
+                $point_db  -> new = $new;
                 $point_db  -> user_id = $user_id;
                 $point_db  -> video_id = $video_id;
                 $point_db  -> question_id = $question_id;
@@ -216,35 +183,27 @@ class QuestionController extends Controller
                 $point_db  -> app_id = $app_id;
                 $point_question = 0;
 
-                $point_knowledge = $user->point_knowledge;
-
                 if($result_b == 'true'){
-                    $point_question  = $question -> point_true;
-                    // cong diem
-                    $new_point_knowledge = $point_knowledge + $point_question;
-                    $user -> point_knowledge =  $new_point_knowledge;
+                    $point_question = (int)$question->point_true;
                 }else{
-                    $point_question  = $question -> point_false;
-                    $new_point_knowledge = $point_knowledge - $point_question;
-                    if($new_point_knowledge < 0){
-                        $new_point_knowledge = 0;
-                    }
-                    $user -> point_knowledge =$new_point_knowledge;
+                    $point_question =  (int)$question->point_true  - (int)$question->point_false;
                 }
 
-                // kiem tra kieu kien de luu  
-
-            if(!$check_user or $check_user->right_anwser == 'false'){
-                $user-> save();
-
+              
                 $point_db -> point_knowledge = $point_question;
                 $point_db ->save();
-            }
-
+                  // kiem tra kieu kien de luu  
+                  $total_point_knowledge = M_user_point::where('user_id',$user_id)->where('video_id',$video_id)->get()->sum('point_knowledge');
+             
+                $user -> point_knowledge = $total_point_knowledge;
+                $user-> save();
             if($result_b == 'true'){
-                $mess = 'Chúc mừng bạn đã trả lời đúng! <br /> Bạn được cộng '.$point_question.' điểm <br /> Hãy tiếp tục phát huy nhé!';
+                if($new == 'true'){
+                    $mess_cong = 'Bạn được cộng '.$question->point_true.' điểm <br /> Hãy tiếp tục phát huy nhé!';
+                }
+                $mess = 'Chúc mừng bạn đã trả lời đúng! <br />'. $mess_cong;
             }else{
-                $mess = 'Bạn đã trả lời sai - Bạn bị trừ '.$point_question.' điểm tập trung <br /> Hãy làm lại để nhận điểm thưởng <br /> và học tiếp nhé !';
+                $mess = 'Bạn đã trả lời sai - Bạn bị trừ '.$question->point_false.' điểm <br /> Hãy làm lại để nhận điểm thưởng <br /> và học tiếp nhé !';
             }
 
             $result['result_b'] = $result_b;

@@ -18,21 +18,23 @@
                                 </div>
                             @endif
                              @if($question -> question_type == 'choice')
-                                <div class="row">
-                                    @if(isset($question -> F_answer_multiple))
-                                        @foreach($question->F_answer_multiple as $key_ac => $answer)
-                                            <div class="col-12">
+                                <div class="question_row_{{$time_display}}">
+                                    <div class="row">
+                                        @if(isset($question -> F_answer_multiple))
+                                            @foreach($question->F_answer_multiple as $key_ac => $answer)
+                                                <div class="col-12">
 
-                                                <div class="form-check">
-                                                    <input class="form-check-input reply reply-choice" @if($key_ac == 0) checked @endif  type="radio" name="anwser_choice_{{$question->id}}" data-question_id="{{$question->id}}" data-question_type="{{$question->question_type}}" value="{{$answer->id}}" id="flexRadio_{{$answer->id}}">
-                                                    <label class="form-check-label label_choice label_choice_{{$answer->id}} fw-bold" for="flexRadio_{{$answer->id}}" @if($key_ac == 0) style="color:orange !important" @endif>
-                                                        {{$answer->name}}
-                                                    </label>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input reply reply-choice" @if($key_ac == 0) checked @endif  type="radio" name="anwser_choice_{{$question->id}}" data-question_id="{{$question->id}}" data-question_type="{{$question->question_type}}" value="{{$answer->id}}" id="flexRadio_{{$answer->id}}">
+                                                        <label class="form-check-label label_choice label_choice_{{$answer->id}} fw-bold" for="flexRadio_{{$answer->id}}" @if($key_ac == 0) style="color:orange !important" @endif>
+                                                            {{$answer->name}}
+                                                        </label>
+                                                    </div>
+
                                                 </div>
-
-                                            </div>
-                                        @endforeach
-                                    @endif
+                                            @endforeach
+                                        @endif
+                                    </div>
                                 </div>
                             @endif
 
@@ -67,7 +69,7 @@
                           Thời gian trả lời: <span class="time_display_answer time_display_answer-{{$time_display}}" ></span>
                     </div> -->
                     <div class="col-md-6 text-end">
-                        <button type="button" class="btn btn-primary button_reply button_reply_{{$question->id}} rounded-pill px-4  fw-bold" data-questionModal="questionModal_{{$time_display}}" data-question_id="{{$question->id}}" data-question_type="{{$question->question_type}}">Tiếp theo</button>
+                        <button type="button" class="btn btn-primary button_reply button_reply_{{$question->id}} rounded-pill px-4  fw-bold" data-timeDisplay="{{$time_display}}" data-questionModal="questionModal_{{$time_display}}" data-question_id="{{$question->id}}" data-question_type="{{$question->question_type}}">Tiếp theo</button>
                      </div>
                 </div>
 
