@@ -68,7 +68,7 @@
                     <!-- <div class="col-md-6 ">
                           Thời gian trả lời: <span class="time_display_answer time_display_answer-{{$time_display}}" ></span>
                     </div> -->
-                    <div class="col-md-6 text-end">
+                    <div class="col-md-12 text-end">
                         <button type="button" class="btn btn-primary button_reply button_reply_{{$question->id}} rounded-pill px-4  fw-bold" data-timeDisplay="{{$time_display}}" data-questionModal="questionModal_{{$time_display}}" data-question_id="{{$question->id}}" data-question_type="{{$question->question_type}}">Tiếp theo</button>
                      </div>
                 </div>

@@ -13,42 +13,42 @@
         <!-- /.row -->
         <div>
 
-        <form clas="form-inline" action="{{url()->current()}}" method="get">
-            <div class="row">
+            <form clas="form-inline" action="{{url()->current()}}" method="get">
+                <div class="row">
 
-                <div class="col-md-2">
-                    <select class="form-select mr-2" name="course_id" onchange='this.form.submit()'>
-                        <option value="">Tất cả khóa học</option>
-                        @foreach($course_list as $course_list_r)
-                            <option value="{{$course_list_r->id}}" @if(isset($course_id)) @if($course_id == $course_list_r->id) selected @endif @endif>{{$course_list_r->name}}</option>
-                        @endforeach
-                    </select>
-                </div>
-              
-                <div class="col-md-3">
-                   
-                        <input type="text" name="search" class="form-control pull-right" value="@if(isset($search)) {{$search}} @endif"
-                            placeholder="Tìm kiếm">
-
-                       
-               
-                </div>
-                <div class="col-md-1">
+                    <div class="col-md-3">
+                        <select class="form-select mr-2" name="course_id" onchange='this.form.submit()'>
+                            <option value="">Tất cả khóa học</option>
+                            @foreach($course_list as $course_list_r)
+                                <option value="{{$course_list_r->id}}" @if(isset($course_id)) @if($course_id == $course_list_r->id) selected @endif @endif>{{$course_list_r->name}}</option>
+                            @endforeach
+                        </select>
+                    </div>
                 
-                    <div><input type="checkbox" name="export" value="on" id="export_excel"> <label for="export_excel">Xuất Excel</label></div>
+                    <div class="col-md-3">
+                    
+                            <input type="text" name="search" class="form-control pull-right" value="@if(isset($search)) {{$search}} @endif"
+                                placeholder="Tìm kiếm">
+
+                        
+                
+                    </div>
+                    <div class="col-md-2">
+                    
+                        <div><input type="checkbox" name="export" value="on" id="export_excel"> <label for="export_excel">Xuất Excel</label></div>
+                    </div>
+                    <div class="col-md-3">
+                    
+                            <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> Tìm kiếm</button>
+                            <a href="{{asset('admin/student')}}" class="btn  btn-info">xóa lọc</a>
+                        
+                    </div>
+                    
                 </div>
-                <div class="col-md-2">
-                   
-                        <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> Tìm kiếm</button>
-                        <a href="{{asset('admin/student')}}" class="btn  btn-info">xóa lọc</a>
-                     
-                </div>
-                 
-            </div>
-        </form>
+            </form>
 
         </div>
-
+        <div class="mt-3">Tổng điểm: {{$tong_diem}}</div>
         <div class="text-danger">
              <div class="alert_success"></div>
         </div>
@@ -85,28 +85,7 @@
                                             @endif
                                        </a>
                                     </th>
-                                     <th>
-                                        <?php
-                                                $sort_type_link_email = '';
-                                                if($sort_type == 'desc'){
-                                                    $sort_type_link_email = 'asc';
-                                                }else{
-                                                    $sort_type_link_email = 'desc';
-                                                }
-                                            ?>
-
-                                        <a href="{{asset('admin/student?course_id='.$course_id.'&sort=email&sort_type='.$sort_type_link_email)}}">
-                                            Tài khoản
-                                            @if($sort == 'email')
-                                                @if($sort_type == 'asc')
-                                                <i class="fa-solid fa-down-long"></i>
-                                                @endif
-                                                @if($sort_type == 'desc')
-                                                <i class="fa-solid fa-up-long"></i>
-                                                @endif
-                                            @endif
-                                       </a>
-                                     </th>
+                                   
                                      <th>
 
                                         <?php
@@ -119,7 +98,7 @@
                                             ?>
 
                                         <a href="{{asset('admin/student?course_id='.$course_id.'&sort=email_2&sort_type='.$sort_type_linkemail_2)}}">
-                                            Email
+                                            Số điện thoại
                                             @if($sort == 'email_2')
                                                 @if($sort_type == 'asc')
                                                 <i class="fa-solid fa-down-long"></i>
@@ -153,8 +132,10 @@
                                             @endif
                                             </a>
                                     </th>
-                                    <th class="text-center">Câu trả lời</th>
+                                   
                                     <th class="text-center">Điểm</th>
+                                    <th class="text-center">Kết quả</th>
+                                    <th class="text-center">Câu trả lời</th>
                                     <th class="text-center">Sửa</th>
 
                                 </tr>
@@ -168,11 +149,14 @@
                                          <b class="text-dark">{{$val->name}}</b>
                                     </td>
                                     <td class="">
+                                       @if($val->name == '')
+                                            Tài khoản chưa đăng ký 
+                                        @else
                                        {{$val->email}}
+
+                                       @endif
                                    </td>
-                                    <td class="">
-                                       {{$val->email_2}}
-                                   </td>
+                                  
                                     
                                     <!-- cot ngay dang  -->
                                     <td class="text-center">
@@ -182,12 +166,24 @@
                                             echo date_format($date,'H:i:s');
                                         ?>
                                     </td>
-                                    <td class="text-center">
-                                       <a href="{{asset('admin/video_result/result?course_id='.$course_id.'&user_id='.$val->id)}}">Kết quả</a>
-                                    </td>
+                                   
                                     <td class="text-center">
                                         <div>Điểm hiểu biết: {{$val->point_knowledge}}</div>
                                         <div>Điểm chọn: {{$val->point_deepview}}</div>
+                                        <?php 
+                                            $tong_user_point = $val->point_deepview+$val->point_knowledge;
+                                        ?>
+                                        <div>Tổng: {{$tong_user_point}}</div>
+                                    </td>
+                                    <td class="text-center">
+                                        @if($tong_user_point >= $tong_diem)
+                                            <div class="text-success">Trả lời đúng hết</div>
+                                        @else 
+                                            <div class="text-danger">Chưa trả lời đúng hết</div>
+                                        @endif
+                                    </td>
+                                    <td class="text-center">
+                                       <a href="{{asset('admin/video_result/result?course_id='.$course_id.'&user_id='.$val->id)}}">Kết quả</a>
                                     </td>
                                     <td class="text-center">
                                         <a target="_blank" href="{{asset('admin/user/edit/'.$val->id.'?type_id=5&back=admin/student?course_id='.$course_id)}}" class="btn btn-sm btn-primary">Sửa</a>

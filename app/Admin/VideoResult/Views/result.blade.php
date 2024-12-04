@@ -77,7 +77,7 @@
                                                     if(isset($answer_name_where->name)){
                                                     ?>
                                                         <div>
-                                                            Lần {{$ky+1}}: {{$answer_name_where->name}}
+                                                           {{$answer_name_where->name}}
                                                             
                                                             @if($upl->right_anwser == 'true')
                                                                 (Câu đúng)  | 

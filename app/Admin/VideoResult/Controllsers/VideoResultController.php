@@ -34,15 +34,20 @@ class VideoResultController extends Controller {
 
         $course_filter = '';
         $g_filter = $request->g_filter;
-     
+        $video = '';
         if($request->course_id){
-            $user_course = M_user_course::where('course_id',$request->course_id)->pluck('user_id')->toArray();
+            $user_course = M_user_course::where('course_id', $request->course_id)->pluck('user_id')->toArray();
             $course_filter = M_course::where('id',$request->course_id)->first();
 
             if($g_filter){
                 $user_course = M_user_student_group::where('course_id',$request->course_id)->where('student_group_id',$g_filter)->pluck('user_id')->toArray();
             }
             $student_list = $student_list->whereIn('id',$user_course);
+            $video = M_video::where('course_id', $request->course_id)->first();
+            $video_id =  $video->id;
+
+            $tong_diem = M_question::where('video_id',$video_id)->where('course_id', $request->course_id)->get()->sum('point_false');
+
         }
     
         if($request->search){
@@ -54,7 +59,7 @@ class VideoResultController extends Controller {
             return $this->get_export($student_list, $request->course_id);
         }
  
-        return view('VideoResult::index',[  'sort' => $sort, 'sort_type' => $sort_type, 'g_filter' => $g_filter, 'course_filter' => $course_filter, 'course_list' =>$course_list,'course_id' => $request->course_id,  'search'=>$request->search, 'display'=>$request->display, 'student_list' => $student_list,'title'=>'Danh sách đăng ký']);
+        return view('VideoResult::index',[ 'tong_diem' => $tong_diem, 'sort' => $sort, 'sort_type' => $sort_type, 'g_filter' => $g_filter, 'course_filter' => $course_filter, 'course_list' =>$course_list,'course_id' => $request->course_id,  'search'=>$request->search, 'display'=>$request->display, 'student_list' => $student_list,'title'=>'Danh sách đăng ký']);
     }
 
     public function get_result(Request $request){
