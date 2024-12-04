@@ -270,18 +270,18 @@
                                         });
 
                                         // cam tua video
-                                        // previousTime = time_view_db;
-                                        // player.addEventListener('timeupdate', function (evt) {
-                                        //     if (!player.seeking) {
-                                        //         previousTime = Math.max(previousTime, player.currentTime);
-                                        //     }
-                                        // }, false);
+                                        previousTime = time_view_db;
+                                        player.addEventListener('timeupdate', function (evt) {
+                                            if (!player.seeking) {
+                                                previousTime = Math.max(previousTime, player.currentTime);
+                                            }
+                                        }, false);
 
-                                        // player.addEventListener('seeking', function (evt) {
-                                        //      if (player.currentTime > previousTime) {
-                                        //         player.currentTime = previousTime;
-                                        //      }
-                                        // }, true);
+                                        player.addEventListener('seeking', function (evt) {
+                                             if (player.currentTime > previousTime) {
+                                                player.currentTime = previousTime;
+                                             }
+                                        }, true);
                                         // khi xem het video 
                                         player.addEventListener("ended", function() {
                                             $('#end_Modal').modal('toggle');
