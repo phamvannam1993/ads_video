@@ -78,16 +78,20 @@
             <div class="row justify-content-center">
                 <div class="col-md-7">
                     <div class="text-center">
-                        @if(Auth::user())
-                            <div class="auth-name color-main ">
-                                <h4>Xin chào bạn</h4>
-                            </div>
+                        @if(Auth::user()->name)
+                            @php $name = Auth::user()->name @endphp
+                        @else
+                            @php $name = "bạn" @endphp
                         @endif
+                        <div class="auth-name color-main ">
+                            <h4>Xin chào {{$name}} !</h4>
+                        </div>
+                        <div class="video-des">Cùng trải nghiệm xem video và nhận nhiều phần thưởng!</div>
                     </div>
                     {{-- diem kien thuc  --}}
                     <div class="video_button  mt-2">
                         <div class="video-point">
-                            @include('frontend/video/inc_point')   
+                            @include('frontend/video/inc_point')
                         </div>
                         {{-- video  --}}
                         <div class="video-mode">
@@ -107,7 +111,7 @@
 
                                     <video width="100%" controls id="vid" webkit-playsinline playsinline  poster="{{$video_thumb}}" >
                                         <source src="{{asset('media/'.$video->user_id.'/video/course/'.$video->name_video)}}" type="video/mp4">
-                                        <source src="movie.ogg" type="video/ogg">
+                                        <source src="movie.ogg" type="video/ogg" width="100%">
                                         Trình duyệt không hỗ trợ video
                                     </video>
                                 </div>
@@ -123,10 +127,10 @@
                                         687{{$video->view}} Lượt xem
                                     </div>
                                 </div>
-                          
+
                                 <div class="col-6 justify-content-end">
                                     @include('frontend/video/like_and_star')
-                                    
+
                                 </div>
                             </div>
                         </div>
@@ -143,7 +147,7 @@
                                     <div class=" question_button question_button-{{$key_b+1}} @if($key_b > 0) question_button_none @endif">
                                         <div class="color-orgin text-deep my-3"><h5>"@if($question_button->F_answer_button){{$question_button->F_answer_button->name}}@endif"</h5></div>
                                         <div class="text-center">
-                                            <div class="w-100 button_answer time_video_button" data-question_id="{{$question_button->id}}" data-question_type="button" data-key="{{$key_b+1}}" data-count="{{$question_button_list->count()}}" id="nut_bam"  >CHỌN</div>
+                                            <div class="w-100 button_answer  point-modal-title time_video_button point-modal-title " data-question_id="{{$question_button->id}}" data-question_type="button" data-key="{{$key_b+1}}" data-count="{{$question_button_list->count()}}" id="nut_bam"  >CHỌN</div>
                                        </div>
                                     </div>
                                 @endforeach
@@ -282,7 +286,7 @@
                                                 player.currentTime = previousTime;
                                              }
                                         }, true);
-                                        // khi xem het video 
+                                        // khi xem het video
                                         player.addEventListener("ended", function() {
                                             $('#end_Modal').modal('toggle');
                                         });
@@ -319,7 +323,7 @@
                 $('.button_reply').click(function(){
                     // kiem tra xem da tra loi dung chua
                     var check_answer_right = $(this).attr('data-answer_action');
-                    // cho ca true va false qua 
+                    // cho ca true va false qua
                     if(check_answer_right == 'true' || check_answer_right == 'false'){
                         var question_modal = $(this).attr('data-questionModal');
                         $('#'+question_modal).modal('hide');
@@ -363,19 +367,19 @@
                                     color = 'text-danger';
                                 }
                                 $('.answer_des_'+question_id).html('<p class="'+color+'">'+result.answer_des+'</p>');
-                              
+
                             }
                             if(result.mess){
                                 $('.result_'+question_id).html('<p class="'+color+'"><b>'+result.mess+'</b></p>');
                             }
                             if(result.point_knowledge >= 0){
-                           
+
                                  $('.point_knowledge').html(result.point_knowledge);
                              }
 
                             // them thuoc tinh vao nut bam
                             $('.button_reply_'+question_id).attr('data-answer_action', result.result_b );
-                            //an cau hoi 
+                            //an cau hoi
                             $('.question_row_'+time_display).css('display','none');
                             console.log('.question_row_'+time_display);
 
@@ -437,14 +441,14 @@
 
 
     </div>
-    
+
         <!-- modal share -->
-        @include('frontend/video/share_modal')   
+        @include('frontend/video/share_modal')
         <!-- modau  xem ket qua  -->
-        @include('frontend/video/result_modal')      
+        @include('frontend/video/result_modal')
 
         <!-- modal dang ky -->
-        @include('frontend/video/end_modal')   
+        @include('frontend/video/end_modal')
 
 
         <!-- mod al cua hoi  -->
@@ -477,7 +481,7 @@
                 </div>
             </div>
         </div>
- 
+
             <script>
 
                 $(function(){
@@ -489,7 +493,7 @@
 
 
             </script>
-      
+
 
       <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script> -->
       <script src="{{asset('style/bootstrap-5-1-3/bootstrap.js')}}"></script>

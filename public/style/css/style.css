@@ -10,23 +10,27 @@ body {
     max-width: 100%;
 }
 .point-modal-title {
-    background: #1C72F3;
     text-align: center;
     color: #fff;
     padding: 10px 0px;
+    box-shadow: 0px 3px 0px 0px #0048B4;
+
 }
 .point-modal {
-    border: 3px solid #1C72F3;
+    border: 3px solid #DADADA;
     border-radius: 20px;
-    background: #1C72F3;
+    padding: 8px;
+}
+.video-des {
+    font-size: 18px;
 }
 .point-modal-title  {
+    background: #1C72F3;
     border-radius: 20px;
     font-family: SVN-Volte-Rounded-Bold;
 }
 .point-modal-content {
-    background-color: #fff;
-    border-radius: 20px;
+     border-radius: 20px;
     height: 80px;
     text-align: center;
     display: flex;
@@ -340,7 +344,7 @@ table.table-pointer {
     border-style: hidden; /* hide standard table (collapsed) border */
     box-shadow: 0 0 0 2px #0057CC ; /* this draws the table border  */
 }
- 
+
 .button-deep {
     background-color: #E4F5FF;
     padding: 20px 10px;
@@ -379,7 +383,7 @@ table.table-pointer {
     border-radius: 10px;
     background: linear-gradient(180deg, #0E68EF 0%, #083C89 156.36%);
     color: #fff;
-    margin: 4px 0px;
+    margin: 10px 0px;
 }
 .video-title-techer-name {
     font-size: 20px;
@@ -565,6 +569,8 @@ hr.course-mod-hr {
 }
 #vid {
     height:340px;
+    background: linear-gradient(180deg, #070824 0%, #002c5c 156.36%);
+    border-radius: 15px;
 }
 .account_drop li{
     width: 250px;
@@ -699,11 +705,8 @@ hr.course-mod-hr {
     height: 45px;
 }
 .button_answer {
-    background: #FF6B00;
-    color: #fff;
-    box-shadow: -2px 6px 5px #aaaaaa;
-    padding: 10px 0px;
-    font-size: 20px;
+
+    font-size: 30px;
 }
 .pr{
     position: relative;
@@ -774,7 +777,7 @@ hr.course-mod-hr {
         margin-top: 19px;
         padding: 7px 10px;
     }
- 
+
 
 
     #vid {
@@ -973,7 +976,7 @@ hr.course-mod-hr {
     .video-title {
         font-size: 20px;
     }
-   
+
     .table-pointer-th {
 
         padding: 5px;
