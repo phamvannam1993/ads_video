@@ -3,8 +3,28 @@ body {
     font-size: 16px;
     font-weight: 400
 }
+.point-modal {
+    background-size: 100% 100%;
+}
+
+#bgr {
+    background-size: cover;
+    background-color: unset !important;
+    border: unset !important;
+    border-radius: unset !important;
+    height: 402px;
+    width: auto;
+}
+.modal-footer {
+    border-top:  unset !important;
+    justify-content: center !important;
+}
 .h1, h1 {
     font-size: 2.2rem;
+}
+
+div#bgr {
+    padding-top: 90px;
 }
 .attendance_list img {
     max-width: 100%;
@@ -16,11 +36,7 @@ body {
     box-shadow: 0px 3px 0px 0px #0048B4;
 
 }
-.point-modal {
-    border: 3px solid #DADADA;
-    border-radius: 20px;
-    padding: 8px;
-}
+
 .video-des {
     font-size: 18px;
 }
