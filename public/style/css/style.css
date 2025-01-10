@@ -394,8 +394,8 @@ table.table-pointer {
 }
 .video-title {
     font-family: SVN-Volte-Rounded-Bold;
-    font-size: 30px;
-    padding: 10px;
+    font-size: 20px;
+    padding: 5px 10px;
     border-radius: 10px;
     background: linear-gradient(180deg, #0E68EF 0%, #083C89 156.36%);
     color: #fff;
