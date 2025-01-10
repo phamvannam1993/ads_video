@@ -90,9 +90,7 @@
                     </div>
                     {{-- diem kien thuc  --}}
                     <div class="video_button  mt-2">
-                        <div class="video-point">
-                            @include('frontend/video/inc_point')
-                        </div>
+
                         {{-- video  --}}
                         <div class="video-mode">
 
@@ -119,21 +117,6 @@
 
                             </div>
                         </div>
-                        {{-- like  --}}
-                        <div class="like-mod">
-                            <div class="row">
-                                <div class="col-6">
-                                    <div class="div-flex">
-                                        687{{$video->view}} Lượt xem
-                                    </div>
-                                </div>
-
-                                <div class="col-6 justify-content-end">
-                                    @include('frontend/video/like_and_star')
-
-                                </div>
-                            </div>
-                        </div>
 
                         {{-- deep   --}}
                         <div class="button-deep text-center">
@@ -154,7 +137,25 @@
                             </div>
 
                         </div>
+                        {{-- like  --}}
+                        <div class="like-mod my-2">
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="div-flex">
+                                        687{{$video->view}} Lượt xem
+                                    </div>
+                                </div>
 
+                                <div class="col-6 justify-content-end">
+                                    @include('frontend/video/like_and_star')
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="video-point my-2">
+                            @include('frontend/video/inc_point')
+                        </div>
                     </div>
                 </div>
             </div>
