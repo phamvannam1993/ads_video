@@ -3,6 +3,10 @@
         background-image: url({{asset('/theme/bg-r.png')}});
 
     }
+    #btbg {
+        background-image: url({{asset('/theme/bg-n.png')}});
+
+    }
 </style>
 
 <div class="modal fade" id="end_Modal" tabindex="-1" aria-labelledby="end_ModalLabel" aria-hidden="true" data-bs-backdrop="static">
@@ -37,8 +41,8 @@
                                 </div>
 
                             <div class="modal-footer text-center">
-                                <button type="submit" class="btn btn-danger" >Xem kết quả</button>
-                                <a href="{{asset('')}}" class="btn btn-primary">Làm lại</a>
+                                <button type="submit" class="btn " id="btbg">Xem kết quả</button>
+                                <a href="{{asset('')}}" class="btn "  id="btbg">Làm lại</a>
                             </div>
 
 

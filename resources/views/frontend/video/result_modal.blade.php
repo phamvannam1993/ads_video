@@ -30,10 +30,10 @@
                             <div class="modal-footer row">
                                 <div class="row">
                                     <div class="col-6">
-                                        <a href="{{asset('')}}" class="btn btn-light">Bỏ qua</a>
+                                        <a href="{{asset('')}}" class="btn "  id="btbg">Bỏ qua</a>
                                     </div>
                                     <div class="col-6 text-end">
-                                        <a href="{{asset('')}}" class="btn btn-warning">Chơi lại ngay</a>
+                                        <a href="{{asset('')}}" class="btn "  id="btbg">Chơi lại ngay</a>
                                     </div>
                                 </div>
                             </div>

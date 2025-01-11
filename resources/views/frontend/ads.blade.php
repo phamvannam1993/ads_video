@@ -276,11 +276,11 @@
 
                                         // cam tua video
                                         previousTime = time_view_db;
-                                        // player.addEventListener('timeupdate', function (evt) {
-                                        //     if (!player.seeking) {
-                                        //         previousTime = Math.max(previousTime, player.currentTime);
-                                        //     }
-                                        // }, false);
+                                        player.addEventListener('timeupdate', function (evt) {
+                                          if (!player.seeking) {
+                                                previousTime = Math.max(previousTime, player.currentTime);
+                                           }
+                                        }, false);
 
                                         player.addEventListener('seeking', function (evt) {
                                              if (player.currentTime > previousTime) {
