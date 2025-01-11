@@ -12,7 +12,7 @@
 
                         @include('alert')
                         <div class="login-form">
-                            <div class=" title-main text-center" style="color: #1D7A92;">
+                            <div class=" title-main text-center color-orgin">
                                 <h4>Đăng nhập tài khoản</h4>
                             </div>
                             <div class="form-group ">

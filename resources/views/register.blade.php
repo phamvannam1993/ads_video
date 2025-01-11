@@ -15,7 +15,7 @@
                         @include('alert')
 
                         <div>
-                            <div class=" title-main text-center" style="color: #1D7A92;">
+                            <div class=" title-main text-center color-orgin">
                                 <h4>Đăng ký thành viên</h4>
                             </div>
                             {{-- <div class="form-group text-center">

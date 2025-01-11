@@ -3,10 +3,18 @@ body {
     font-size: 16px;
     font-weight: 400
 }
-.point-modal {
-    background-size: 100% 100%;
+
+.body-video {
+    background-color: #F5821F;
+    padding: 20px;
 }
-#btbg {
+.point-modal {
+    background-color: #FFF;
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0px 3px 0px 0px #e5e5e5;
+}
+#btbg , #btbg2 {
     background-size: 100% 100%;
     background-repeat: no-repeat;
     font-weight: bold;
@@ -21,6 +29,22 @@ body {
     height: 402px;
     width: auto;
     background-repeat: no-repeat;
+    padding-top: 130px;
+}
+.btn-white {
+     box-shadow: 0px 3px 0px 0px #e5e5e5;
+}
+.tut-title {
+    background-color: #E5E5E5;
+}
+.radius-15 {
+    border-radius: 15px;
+}
+.radius-20 {
+    border-radius: 20px;
+}
+.radius-30 {
+    border-radius: 30px;
 }
 .modal-footer {
     border-top:  unset !important;
@@ -30,36 +54,40 @@ body {
     font-size: 2.2rem;
 }
 
-div#bgr {
-    padding-top: 90px;
+.bg-yellow-nhat {
+    background-color: #FFEAB1;
 }
 .attendance_list img {
     max-width: 100%;
 }
-.point-modal-title {
-    text-align: center;
-    color: #fff;
-    padding: 5px 0px;
-    box-shadow: 0px 3px 0px 0px #b8681d;
-}
-
 .video-des {
     font-size: 18px;
 }
-.point-modal-title  {
-    background: #e38126;
+.point-modal-title {
+    text-align: center;
+    color: #7F3B00;
+    padding: 5px 0px 10px;
+    background: #FFBB00;
     border-radius: 20px;
     font-family: SVN-Volte-Rounded-Bold;
+    box-shadow: 0px 3px 0px 0px #E59C00;
 }
 .point-modal-content {
      border-radius: 20px;
-    height: 80px;
+    height: 50px;
     text-align: center;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 40px;
     font-family: SVN-Volte-Rounded-Bold;
+}
+.dong {
+    font-size: 16px !important;
+    padding-bottom: 10px;
+}
+.score {
+    font-size: 40px;
 }
 .btn-danger, .btn-primary {
     border-radius: 30px;
@@ -153,21 +181,30 @@ table thead {
 .bg-main {
     background-color: #0057CC;
 }
+.bg-yellow {
+    background-color: #FFBB00;
+}
 .color-main {
     color: #0057CC;
+}
+.input_selected {
+    background-color: #FFEAB1;
+    border: 2px solid #FFBB00 !important;
 }
 .bg-main-2 {
     background-color: #D6F0FF;
 }
+.form-check-quest {
+    border-radius: 10px;
+    border: 2px solid #dadada;
+    padding: 10px;
+}
 .question_modal_footer {
-    background-color: #D6F0FF;
-    border-top: 2px solid #a1d6f1;
+
     border-radius: 0px 0px 20px 20px;
     padding: 10px 20px;
 }
 .question_modal_head {
-    background-color: #D6F0FF;
-    border-bottom: 2px solid #a1d6f1;
     border-radius:20px 20px  0px 0px ;
     padding: 10px 20px;
     font-family: SVN-Volte-Rounded-Bold;
@@ -177,10 +214,7 @@ table thead {
     padding: 20px 40px;
 }
 
-.button_reply {
-    border: 2px solid #fff;
-    font-weight: bold;
-}
+
 .ul-sidebar li {
     line-height: 45px;
     list-style: none;
@@ -368,13 +402,13 @@ table.table-pointer {
 }
 
 .button-deep {
-    background-color: #E4F5FF;
+    background-color: #FFF;
     padding: 20px 10px;
-    border: 2px solid #0057CC ;
     border-radius: 10px;
     margin-top: 10px;
     font-size: 18px;
     font-family: SVN-Volte-Rounded-Bold;
+    box-shadow: 0px 3px 0px 0px #e5e5e5;
 }
 .auth-name {
     font-size: 18px;
@@ -392,7 +426,6 @@ table.table-pointer {
 .like-mod {
     background-color: #e4f5ff;
     padding: 10px;
-    font-family: SVN-Volte-Rounded-Bold;
     border-radius: 10px;
 }
 .cursor {
@@ -590,8 +623,8 @@ hr.course-mod-hr {
 
 }
 #vid {
-    height:340px;
-    background: linear-gradient(180deg, #070824 0%, #002c5c 156.36%);
+    height:300px;
+    background:  #f5821f;
     border-radius: 15px;
 }
 .account_drop li{
@@ -1025,9 +1058,7 @@ a.a-top-menu img {
     background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 .modal-content {
-    border: 2px solid #0057CC !important;
     border-radius: 21px !important;
-    border-bottom: 1px solid #0057CC !important;
 }
 .gach-blue {
     height: 1px !important;

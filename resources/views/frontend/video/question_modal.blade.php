@@ -2,7 +2,7 @@
     <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content ">
 
-        <div class="modal-body color-main">
+        <div class="modal-body">
             <div class="modal-body-question ">
                 @foreach($question_array as $question)
 
@@ -22,11 +22,11 @@
                                     <div class="row">
                                         @if(isset($question -> F_answer_multiple))
                                             @foreach($question->F_answer_multiple as $key_ac => $answer)
-                                                <div class="col-12">
+                                                <div class="col-12 my-1">
 
-                                                    <div class="form-check">
-                                                        <input class="form-check-input reply reply-choice" @if($key_ac == 0) checked @endif  type="radio" name="anwser_choice_{{$question->id}}" data-question_id="{{$question->id}}" data-question_type="{{$question->question_type}}" value="{{$answer->id}}" id="flexRadio_{{$answer->id}}">
-                                                        <label class="form-check-label label_choice label_choice_{{$answer->id}} fw-bold" for="flexRadio_{{$answer->id}}" @if($key_ac == 0) style="color:orange !important" @endif>
+                                                    <div class="form-check form-check-quest input_selected_{{$answer->id}} @if($key_ac == 0) input_selected @endif">
+                                                        <input style="display:none" class="form-check-input reply reply-choice" @if($key_ac == 0) checked @endif  type="radio" name="anwser_choice_{{$question->id}}" data-question_id="{{$question->id}}" data-question_type="{{$question->question_type}}" value="{{$answer->id}}" id="flexRadio_{{$answer->id}}">
+                                                        <label class="form-check-label label_choice label_choice_{{$answer->id}} fw-bold" for="flexRadio_{{$answer->id}}" >
                                                             {{$answer->name}}
                                                         </label>
                                                     </div>
@@ -53,8 +53,10 @@
                 <script>
                     $('.reply-choice').click(function(){
                         var answer_id = $(this).val();
-                        $('.label_choice').css('color', '#0057CC');
-                        $('.label_choice_'+answer_id).css('color', 'orange');
+                        // $('.label_choice').css('color', '#0057CC');
+                        // $('.label_choice_'+answer_id).css('color', 'orange');
+                        $('.form-check-quest').removeClass('input_selected');
+                        $('.input_selected_'+answer_id).addClass('input_selected');
                     });
                 </script>
                 <div class="time_display_answer_mess">
@@ -68,8 +70,8 @@
                     <!-- <div class="col-md-6 ">
                           Thời gian trả lời: <span class="time_display_answer time_display_answer-{{$time_display}}" ></span>
                     </div> -->
-                    <div class="col-md-12 text-end">
-                        <button type="button" class="btn btn-primary button_reply button_reply_{{$question->id}} rounded-pill px-4  fw-bold" data-timeDisplay="{{$time_display}}" data-questionModal="questionModal_{{$time_display}}" data-question_id="{{$question->id}}" data-question_type="{{$question->question_type}}">Tiếp theo</button>
+                    <div class="col-md-12 text-center">
+                        <button type="button" class="btn point-modal-title button_reply button_reply_{{$question->id}} rounded-pill px-4  fw-bold" data-timeDisplay="{{$time_display}}" data-questionModal="questionModal_{{$time_display}}" data-question_id="{{$question->id}}" data-question_type="{{$question->question_type}}">Tiếp theo</button>
                      </div>
                 </div>
 

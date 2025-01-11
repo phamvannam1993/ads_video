@@ -1,10 +1,5 @@
 
 
-<style>
-    .point-modal {
-        background-image: url({{asset('/theme/bg-d.png')}});
-    }
-</style>
 <div class="row">
     <div class="col-6">
         <div class="point-modal">

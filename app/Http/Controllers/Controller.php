@@ -83,6 +83,39 @@ class Controller extends BaseController
     }
 
     public function get_home(){
+        if(!Auth::user()){
+            $user = new User;
+            $user -> email = $uid;
+            $user -> password = bcrypt('aiwow@123@');
+            $user -> user_type_id = 5;
+            $user -> name = '';
+            $user -> tel = '';
+            $user -> status = 'on';
+            $user -> point_knowledge = 0;
+            $user -> point_deepview = 0;
+
+            $user -> save();
+
+            // dang ky hoc vien
+            $user_course = new M_user_course;
+            $user_course -> user_id = $user->id;
+            $user_course -> course_id = 38;
+            $user_course -> type = 'auto_regis_course';
+            $user_course -> save();
+
+
+            Auth::loginUsingId($user->id, true);
+        }
+
+        $title = 'Trang chủ';
+        $key = '';
+        $des = 'Quảng cáo video';
+        $page = 'home';
+        $hide_footer = 'on';
+        return view('frontend/home',['hide_footer'=>$hide_footer, 'page' => $page, 'title'=>$title,'key'=>$key,'des'=>$des]);
+
+    }
+    public function get_vq(){
        $uid = $this->gen_uuid();
 
         if(!Auth::user()){
@@ -98,7 +131,7 @@ class Controller extends BaseController
 
             $user -> save();
 
-            // dang ky hoc vien 
+            // dang ky hoc vien
             $user_course = new M_user_course;
             $user_course -> user_id = $user->id;
             $user_course -> course_id = 38;
@@ -137,8 +170,6 @@ class Controller extends BaseController
             $user_course -> save();
         }
 
-
-
         $view =  $video -> view;
         $video -> view = $view +1;
         $video -> save();
@@ -149,7 +180,7 @@ class Controller extends BaseController
         $question_button_list = M_question::where('video_id',$video_id)->where('question_type','button')->orderby('id','asc')->get();
         $video_relate = M_video::where('course_id',$video->course_id)->where('id','!=',$video_id)->where('status','on')->get();
         $comment_list = M_comment::where('video_id',$video->id)->where('parent_id',0)->where('status','on')->orderby('id','desc')->paginate(20);
-         
+
         $tong_diem = M_question::where('video_id',$video_id)->where('course_id', $course_id)->get()->sum('point_false');
 
         if($video->title_seo == ''){
@@ -172,19 +203,19 @@ class Controller extends BaseController
         return sprintf( '%04x%04x-%04x-%04x-%04x-%04x%04x%04x',
             // 32 bits for "time_low"
             mt_rand( 0, 0xffff ), mt_rand( 0, 0xffff ),
-    
+
             // 16 bits for "time_mid"
             mt_rand( 0, 0xffff ),
-    
+
             // 16 bits for "time_hi_and_version",
             // four most significant bits holds version number 4
             mt_rand( 0, 0x0fff ) | 0x4000,
-    
+
             // 16 bits, 8 bits for "clk_seq_hi_res",
             // 8 bits for "clk_seq_low",
             // two most significant bits holds zero and one for variant DCE1.1
             mt_rand( 0, 0x3fff ) | 0x8000,
-    
+
             // 48 bits for "node"
             mt_rand( 0, 0xffff ), mt_rand( 0, 0xffff ), mt_rand( 0, 0xffff )
         );
@@ -204,11 +235,13 @@ class Controller extends BaseController
             $user -> user_type_id = 5;
             $user -> name = $request -> name;
             $user -> tel = $request -> tel;
+            $user -> bank_stk = $request -> bank_stk;
+            $user -> bank = $request -> bank;
             $user -> status = 'on';
             $user -> save();
             $mess = 'Bạn đã đăng ký thành công';
         }
-        return redirect('/'.'#result_Modal')->with('alert', $mess);
+        return redirect('/vq'.'#result_Modal')->with('alert', $mess);
     }
     public function get_regis_ads(){
 

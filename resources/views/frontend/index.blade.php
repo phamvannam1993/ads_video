@@ -64,74 +64,70 @@
             src: url('{{asset("style/font/AvoItalic.ttf")}}');
         }
     </style>
+    <!-- fb share  -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v21.0&appId=3322127544688365"></script>
+     <!-- fb share  -->
 </head>
 <body class="  " >
 
-      @include('frontend/layout/menu')
-      @yield('content')
-      @include('frontend/layout/footer')
-      @if(!Auth::user())
-        <script>
-            $('.request-login').click(function(event) {
-                let text = "Bạn vui lòng đăng nhập để xem video";
-                if (confirm(text) == true) {
-                    event.preventDefault();
-                    var back = $(this).attr("data-link");
-                    window.location.href = "{{asset('auth/login')}}?back="+back;
-                } else {
-                    event.preventDefault();
-                 }
+    <div class="main " >
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="body-video radius-20">
+                        <div class="row justify-content-center">
+                            <div class="col-md-12">
+                                <div class="text-center">
+                                    <div><a href="{{asset('')}}"><img src="{{asset('theme/logo.png')}}" height="79px"></a></div>
 
-            });
-        </script>
-      @endif
-
-      <!-- thong bao -->
-      <div class="modal fade" id="noti_Modal" tabindex="-1" aria-labelledby="noti_ModalLabel" aria-hidden="true" data-bs-backdrop="static">
-            <div class="modal-dialog">
-                <div class="modal-content">
-
-                    <div class="modal-body">
-                        @if(session('alert'))
-                            <div class="text-center px-3">
-                                <div class="text-success" style="font-size:80px"><i class="fa-solid fa-circle-check"></i></div>
-                                <div class="title-main fs-4">Thành công</div>
-                            </div>
-                            <div class="text-center p-3 title-main">
-                                {{session('alert')}}
-                            </div>
-                        @endif
-                        @if(session('alert_error'))
-                            <div class="text-danger text-center fs-4">
-                                <div class="text-danger" style="font-size:80px"><i class="fa-solid fa-circle-xmark"></i></div>
-                                <div class="text-center p-3">
-                                    {{session('alert_error')}}
                                 </div>
                             </div>
-                        @endif
-                    </div>
-                    <div class="modal-footer text-center">
-                        <a href="{{url()->current()}}" class="btn btn-secondary" >Ok</a>
+                        </div>
+
+                        @yield('content')
+
+                        <div class="footer mt-2" @if(isset($hide_footer)) style="display: none" @endif>
+                            <div class="row justify-content-center text-white">
+                                <div class="col-3">
+                                    <div><a href="{{asset('')}}"><img src="{{asset('theme/logo.png')}}" class="w-100"></a></div>
+                                </div>
+                                <div class="col-9">
+                                    Công ty Cổ phần Tập đoàn Cung ứng nguồn nhân lực JHL Việt Nam <br>
+                                    41 Lê Hồng Phong, Điện Biên, Ba Đình, Hà Nội.
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
+
+
         </div>
-        @if(session('alert') or session('alert_error'))
-            <script>
-
-                $(function(){
-                    if(window.location.hash) {
-                        var hash = window.location.hash;
-                        $(hash).modal('toggle');
-                    }
-                });
 
 
-            </script>
-        @endif
+
+
+    </div>
+
+
+        <script>
+
+            $(function(){
+                if(window.location.hash) {
+                    var hash = window.location.hash;
+                    $(hash).modal('toggle');
+                }
+            });
+
+
+        </script>
+
 
       <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script> -->
       <script src="{{asset('style/bootstrap-5-1-3/bootstrap.js')}}"></script>
       <script src="{{asset('style/fontawesome/js/all.js')}}"></script>
 </body>
 </html>
+

@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/',['as'=>'home','uses'=>'Controller@get_home']);
+Route::get('/vq',['as'=>'home','uses'=>'Controller@get_vq']);
+
 Route::get('/regis-ads',['as'=>'get_regis_ads','uses'=>'Controller@get_regis_ads']);
 Route::post('/regis-ads',['as'=>'post_regis_ads','uses'=>'Controller@post_regis_ads']);
 // gui cau tra loi text
