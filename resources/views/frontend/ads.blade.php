@@ -125,10 +125,10 @@
                                 <div class="color-main">khi nghe thấy từ khóa:</div>
                             </div>
 
-                            <div class="my-3">
+                            <div class="my-2">
                                 @foreach($question_button_list as $key_b => $question_button)
                                     <div class=" question_button question_button-{{$key_b+1}} @if($key_b > 0) question_button_none @endif">
-                                        <div class="color-orgin text-deep my-3"><h5>"@if($question_button->F_answer_button){{$question_button->F_answer_button->name}}@endif"</h5></div>
+                                        <div class="color-orgin text-deep my-2"><h5>"@if($question_button->F_answer_button){{$question_button->F_answer_button->name}}@endif"</h5></div>
                                         <div class="text-center">
                                             <div class="w-100 button_answer  point-modal-title time_video_button point-modal-title " data-question_id="{{$question_button->id}}" data-question_type="button" data-key="{{$key_b+1}}" data-count="{{$question_button_list->count()}}" id="nut_bam"  >CHỌN</div>
                                        </div>
@@ -276,11 +276,11 @@
 
                                         // cam tua video
                                         previousTime = time_view_db;
-                                        player.addEventListener('timeupdate', function (evt) {
-                                            if (!player.seeking) {
-                                                previousTime = Math.max(previousTime, player.currentTime);
-                                            }
-                                        }, false);
+                                        // player.addEventListener('timeupdate', function (evt) {
+                                        //     if (!player.seeking) {
+                                        //         previousTime = Math.max(previousTime, player.currentTime);
+                                        //     }
+                                        // }, false);
 
                                         player.addEventListener('seeking', function (evt) {
                                              if (player.currentTime > previousTime) {

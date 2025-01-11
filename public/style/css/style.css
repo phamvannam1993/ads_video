@@ -8,7 +8,7 @@ body {
 }
 
 #bgr {
-    background-size: cover;
+    background-size: 100% 100%;
     background-color: unset !important;
     border: unset !important;
     border-radius: unset !important;
@@ -32,8 +32,8 @@ div#bgr {
 .point-modal-title {
     text-align: center;
     color: #fff;
-    padding: 10px 0px;
-    box-shadow: 0px 3px 0px 0px #0048B4;
+    padding: 5px 0px;
+    box-shadow: 0px 3px 0px 0px #b8681d;
 
 }
 
@@ -41,7 +41,7 @@ div#bgr {
     font-size: 18px;
 }
 .point-modal-title  {
-    background: #1C72F3;
+    background: #e38126;
     border-radius: 20px;
     font-family: SVN-Volte-Rounded-Bold;
 }
@@ -397,7 +397,7 @@ table.table-pointer {
     font-size: 20px;
     padding: 5px 10px;
     border-radius: 10px;
-    background: linear-gradient(180deg, #0E68EF 0%, #083C89 156.36%);
+    background: linear-gradient(180deg, #ed8710 0%, #b8681d 156.36%);
     color: #fff;
     margin: 10px 0px;
 }
@@ -887,6 +887,9 @@ hr.course-mod-hr {
      width: auto;
 }
 @media only screen and (max-width: 426px) {
+    .title-main h4{
+        font-size: 16px !important;
+    }
     .social_mod img {
         width: 69%;
     }
@@ -998,7 +1001,7 @@ hr.course-mod-hr {
         padding: 5px;
     }
     .button-deep {
-        margin-top: 20px;
+        margin-top: 10px;
     }
     .func-sm-mod {
         height: 40px;

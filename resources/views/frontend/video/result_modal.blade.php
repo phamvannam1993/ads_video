@@ -5,12 +5,9 @@
                     <div class="  p-4">
                             <form class="form-signin" action="{{asset('regis-ads')}}" method="POST" >
                             <input type="hidden" name="_token" value="{{csrf_token()}}">
-                                @include('alert')
+                               
                             <div>
-{{--
-                                <div class="text-center">
-                                    <img src="{{asset('theme/qua.jpg')}}" >
-                                </div> --}}
+ 
                                 <div class=" my-2">
                                     @include('frontend/video/inc_point')
                                 </div>
