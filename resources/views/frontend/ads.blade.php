@@ -86,7 +86,7 @@
                         <div class="auth-name color-main ">
                             <h4>Xin chào {{$name}} !</h4>
                         </div>
-                        <div class="video-des">Cùng trải nghiệm xem video và nhận nhiều phần thưởng!</div>
+                        <div class="video-des">Cùng xem video và nhận nhiều phần thưởng!</div>
                     </div>
                     {{-- diem kien thuc  --}}
                     <div class="video_button  mt-2">
