@@ -94,9 +94,9 @@
                         {{-- video  --}}
                         <div class="video-mode">
 
-                            <div class="video-title ">
+                            <!-- <div class="video-title ">
                                 {{$video->title}}
-                            </div>
+                            </div> -->
                             <div class="video_view">
                                 <div class="video">
                                     <?php
