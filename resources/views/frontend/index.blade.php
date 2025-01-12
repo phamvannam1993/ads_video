@@ -94,7 +94,7 @@
                         <div class="row justify-content-center">
                             <div class="col-md-12">
                                 <div class="text-center">
-                                    <div><a href="{{asset('')}}"><img src="{{asset('theme/logo.png')}}" height="79px"></a></div>
+                                    <div><a href="{{asset('')}}"><img src="{{asset('theme/logo.png')}}" height="60px"></a></div>
 
                                 </div>
                             </div>
@@ -102,7 +102,7 @@
 
                         @yield('content')
 
-                        <div class="footer mt-2" @if(isset($hide_footer)) style="display: none" @endif>
+                        <div class="footer2454" @if(isset($hide_footer)) style="display: none" @endif>
                             <div class="row justify-content-center text-white">
                                 <div class="col-3">
                                     <div><a href="{{asset('')}}"><img src="{{asset('theme/logo.png')}}" class="w-100"></a></div>

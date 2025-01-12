@@ -6,7 +6,7 @@ body {
 
 .body-video {
     background-color: #F5821F;
-    padding: 20px;
+    padding: 5px 20px;
 }
 .point-modal {
     background-color: #FFF;
@@ -197,7 +197,6 @@ table thead {
 .form-check-quest {
     border-radius: 10px;
     border: 2px solid #dadada;
-    padding: 10px;
 }
 .question_modal_footer {
 
@@ -306,6 +305,11 @@ footer a{
     font-family: SVN-Volte-Rounded-Bold;
 
 }
+
+label.form-check-label {
+    width: 100%;
+    padding: 10px;
+}
 .func-mod a{
     font-size: 27px;
     color: #0a58ca;
@@ -411,9 +415,8 @@ table.table-pointer {
     box-shadow: 0px 3px 0px 0px #e5e5e5;
 }
 .auth-name {
-    font-size: 18px;
-    font-family: SVN-Volte-Rounded-Bold;
-    margin-top: 10px;
+    font-size: 16px;
+
 }
 .text-deep {
     text-transform: uppercase;
