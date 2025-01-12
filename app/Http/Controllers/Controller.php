@@ -97,6 +97,7 @@ class Controller extends BaseController
         return view('frontend/info_user',['tong_diem' => $tong_diem, 'page' => $page, 'title'=>$title,'key'=>$key,'des'=>$des]);
     }
     public function get_home(){
+        Auth::logout();
         $uid = $this->gen_uuid();
 
         if(!Auth::user()){
@@ -132,6 +133,7 @@ class Controller extends BaseController
 
     }
     public function get_vq(){
+        Auth::logout();
         $uid = $this->gen_uuid();
 
         if(!Auth::user()){
