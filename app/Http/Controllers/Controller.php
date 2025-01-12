@@ -97,11 +97,11 @@ class Controller extends BaseController
         return view('frontend/info_user',['tong_diem' => $tong_diem, 'page' => $page, 'title'=>$title,'key'=>$key,'des'=>$des]);
     }
     public function get_home(){
-
-        if(Auth::user() -> user_type_id != '1'){
-            Auth::logout();
+        if(Auth::user()){
+            if(Auth::user() -> user_type_id != '1'){
+                Auth::logout();
+            }
         }
-
 
 
         $uid = $this->gen_uuid();
@@ -139,8 +139,10 @@ class Controller extends BaseController
 
     }
     public function get_vq(){
-        if(Auth::user() -> user_type_id != '1'){
-            Auth::logout();
+        if(Auth::user()){
+            if(Auth::user() -> user_type_id != '1'){
+                Auth::logout();
+            }
         }
         $uid = $this->gen_uuid();
 
@@ -151,7 +153,7 @@ class Controller extends BaseController
             $user -> user_type_id = 5;
             $user -> name = '';
             $user -> tel = '';
-            $$user -> status = 'off';
+            $user -> status = 'off';
             $user -> point_knowledge = 0;
             $user -> point_deepview = 0;
 
