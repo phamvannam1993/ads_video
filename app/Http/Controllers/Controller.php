@@ -113,7 +113,7 @@ class Controller extends BaseController
             $user -> user_type_id = 5;
             $user -> name = '';
             $user -> tel = '';
-            $user -> status = 'on';
+            $user -> status = 'off';
             $user -> point_knowledge = 0;
             $user -> point_deepview = 0;
 
@@ -151,7 +151,7 @@ class Controller extends BaseController
             $user -> user_type_id = 5;
             $user -> name = '';
             $user -> tel = '';
-            $user -> status = 'on';
+            $$user -> status = 'off';
             $user -> point_knowledge = 0;
             $user -> point_deepview = 0;
 
@@ -254,19 +254,17 @@ class Controller extends BaseController
         }
 
         $user = User::where('id',Auth::user()->id)->first();
-
+        if($user -> status == 'off'){
             $user -> email = $request ->tel;
             $user -> password = bcrypt('aiwow@123@');
-            $user -> user_type_id = 5;
             $user -> name = $request -> name;
             $user -> tel = $request -> tel;
             $user -> skill = $request -> skill;
             $user -> nation = $request -> nation;
             $user -> work = $request -> work;
             $user -> mien = $request -> mien;
-            $user -> status = 'on';
             $user -> save();
-
+        }
 
         return redirect('/info-user'.'#nhan_thuong_Modal')->with('alert', '');
     }
