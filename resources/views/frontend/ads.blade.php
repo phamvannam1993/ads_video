@@ -228,8 +228,6 @@
                             // khi xem het video
                             player.addEventListener("ended", function() {
 
-                                $('#end_Modal').modal('toggle');
-
                                 // similar behavior as clicking on a link
                                 window.location.href = "{{asset('info-user#result_Modal')}}";
                             });
