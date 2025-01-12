@@ -7,7 +7,7 @@
                             <input type="hidden" name="_token" value="{{csrf_token()}}">
 
                             <div id="score_table">
-                                <div class="text-center SVN-Volte-Rounded-Bold">
+                                <div class="text-center SVN-Volte-Rounded-Bold my-2">
                                     Chúc mừng bạn đã tập trung xem xong video
                                 </div>
                                 <?php
@@ -43,37 +43,29 @@
                                     </div>
                                 </div>
 
-                                <div class="mess_end text-center my-2">
 
-                                    @if($user_point_total >= $tong_diem)
-                                        Bạn đã hoàn thành xuất sắc video. <br>
-                                        Bạn đã được tặng <span class="text-danger">50,000đ</span> <br>
-                                     @else
-                                        Hãy chơi lại để nhận<br>
-                                        phần thưởng <span class="text-danger">50,000đ</span><br>
-
-                                    @endif
-                                </div>
                             </div>
                             <div class="modal-footer row">
                                 <div class="row">
 
                                     @if($user_point_total >= 100)
                                         <div class="col-6 text-center">
-                                            <a href="{{asset('vq#nhan_thuong_Modal')}}" class="btn text-white"  id="btbg">NHẬN THƯỞNG NGAY</a>
+                                            <a href="{{asset('info-user')}}" class="btn text-white"  id="btbg">NHẬN THƯỞNG NGAY</a>
                                         </div>
                                     @elseif($user_point_total < 30)
 
                                         <div class="col-12 text-center">
                                             <a href="{{asset('vq')}}" class="btn text-white"  id="btbg">XEM LẠI VIDEO</a>
                                         </div>
+                                        <div>để có cơ hội nhận phần thưởng cao nhất: 100.000đ</div>
                                     @else
                                         <div class="col-6">
-                                            <a href="{{asset('vq#nhan_thuong_Modal')}}" class="btn text-white"  id="btbg">NHẬN THƯỞNG</a>
+                                            <a href="{{asset('info-user')}}" class="btn text-white"  id="btbg">NHẬN THƯỞNG</a>
                                         </div>
                                         <div class="col-6 text-end">
                                             <a href="{{asset('vq')}}" class="btn text-white"  id="btbg">XEM LẠI VIDEO</a>
                                         </div>
+                                        <div>để có cơ hội nhận phần thưởng cao nhất: 100.000đ</div>
                                     @endif
                                 </div>
                             </div>

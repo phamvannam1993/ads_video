@@ -68,6 +68,21 @@
     <div id="fb-root"></div>
     <script async defer crossorigin="anonymous" src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v21.0&appId=3322127544688365"></script>
      <!-- fb share  -->
+
+     <style>
+        #bgr {
+            background-image: url({{asset('/theme/bg-r.png')}});
+
+        }
+        #btbg {
+            background-image: url({{asset('/theme/bg-n.png')}});
+
+        }
+        #btbg2 {
+            background-image: url({{asset('/theme/bg-n2.png')}});
+
+        }
+    </style>
 </head>
 <body class="  " >
 

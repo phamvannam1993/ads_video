@@ -82,7 +82,23 @@ class Controller extends BaseController
         view()->share('config',$config);
     }
 
+    public function info_user(){
+        $course_id =  38;
+        $course = M_course::where('id',$course_id)->first();
+
+        $video = M_video::where('course_id', $course_id)->first();
+        $video_id =  $video->id;
+        $tong_diem = M_question::where('video_id',$video_id)->where('course_id', $course_id)->get()->sum('point_false');
+        $title = 'Trang chủ';
+        $key = '';
+        $des = 'Điền thông tin';
+        $page = 'info_user';
+
+        return view('frontend/info_user',['tong_diem' => $tong_diem, 'page' => $page, 'title'=>$title,'key'=>$key,'des'=>$des]);
+    }
     public function get_home(){
+        $uid = $this->gen_uuid();
+
         if(!Auth::user()){
             $user = new User;
             $user -> email = $uid;
@@ -116,7 +132,7 @@ class Controller extends BaseController
 
     }
     public function get_vq(){
-       $uid = $this->gen_uuid();
+        $uid = $this->gen_uuid();
 
         if(!Auth::user()){
             $user = new User;
@@ -237,6 +253,8 @@ class Controller extends BaseController
             $user -> tel = $request -> tel;
             $user -> bank_stk = $request -> bank_stk;
             $user -> bank = $request -> bank;
+            $user -> job = $request -> job;
+            $user -> address = $request -> address;
             $user -> status = 'on';
             $user -> save();
             $mess = 'Bạn đã đăng ký thành công';

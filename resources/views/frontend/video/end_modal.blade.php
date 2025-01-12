@@ -1,17 +1,4 @@
-<style>
-    #bgr {
-        background-image: url({{asset('/theme/bg-r.png')}});
 
-    }
-    #btbg {
-        background-image: url({{asset('/theme/bg-n.png')}});
-
-    }
-    #btbg2 {
-        background-image: url({{asset('/theme/bg-n2.png')}});
-
-    }
-</style>
 
 <div class="modal fade" id="end_Modal" tabindex="-1" aria-labelledby="end_ModalLabel" aria-hidden="true" data-bs-backdrop="static">
         <div class="modal-dialog">

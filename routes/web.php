@@ -17,6 +17,8 @@ Route::get('/vq',['as'=>'home','uses'=>'Controller@get_vq']);
 
 Route::get('/regis-ads',['as'=>'get_regis_ads','uses'=>'Controller@get_regis_ads']);
 Route::post('/regis-ads',['as'=>'post_regis_ads','uses'=>'Controller@post_regis_ads']);
+Route::get('/info-user',['as'=>'info_user','uses'=>'Controller@info_user']);
+
 // gui cau tra loi text
 Route::post('form/exercise_reply',['as'=>'exercise_reply','uses'=>'ExerciseController@post_exercise_reply']);
 // gui cau tra loi file
