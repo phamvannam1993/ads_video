@@ -9,7 +9,7 @@
             <img src="{{asset('theme/home.png')}}" class="w-100 radius-20">
         </div>
         <div class="my-3">
-            <div class="tut bg-white p-3 radius-20">
+            <div class="tut bg-white px-3 py-1 radius-20">
                 <div class="tut-title text-center SVN-Volte-Rounded-Bold radius-20 py-1">
                     HÃY TẬP TRUNG XEM VIDEO DƯỚI ĐÂY
                 </div>
@@ -20,10 +20,10 @@
                 </div>
             </div>
         </div>
-        <div class="my-3 text-center SVN-Volte-Rounded-Bold text-white">
+        <div class="my-2 text-center SVN-Volte-Rounded-Bold text-white">
             Dễ dàng, thú vị, phần thưởng <br> hấp dẫn đang chờ bạn!
         </div>
-        <div class="my-3 text-center">
+        <div class="my-2 text-center">
 
             <a href="{{asset('vq')}}" class="btn bg-white radius-30 btn-white color-orgin SVN-Volte-Rounded-Bold px-4"> XEM NGAY</a>
         </div>
