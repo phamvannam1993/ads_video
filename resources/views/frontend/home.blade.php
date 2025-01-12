@@ -6,7 +6,7 @@
             <div class="video-des">Chúc mừng bạn đã may mắn nhận<br /> được thông tin này.</div>
         </div>
         <div class="my-3">
-            <img src="{{asset('theme/home.png')}}" class="w-100">
+            <img src="{{asset('theme/home.png')}}" class="w-100 radius-20">
         </div>
         <div class="my-3">
             <div class="tut bg-white p-3 radius-20">
