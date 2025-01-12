@@ -155,7 +155,7 @@
                                     var question_modal = $('.text-deep-'+value).attr('data-questionModal');
                                     var count = $('.text-deep-'+value).attr('data-count');
 
-                                    button_answer_tr(question_id, question_type, key, time, question_modal, count);
+                                    button_answer_tr(question_id, question_type, key, time, question_modal, count, 'auto');
                                 }
                             });
 
@@ -376,10 +376,10 @@
             var question_modal = $(this).attr('data-questionModal');
             var count = $(this).attr('data-count');
 
-            button_answer_tr(question_id, question_type, key, time, question_modal, count);
+            button_answer_tr(question_id, question_type, key, time, question_modal, count,'click');
         });
 
-        function button_answer_tr (question_id, question_type, key, time, question_modal, count) {
+        function button_answer_tr (question_id, question_type, key, time, question_modal, count, type) {
 
 
 
@@ -398,10 +398,29 @@
             }
 
             var url = '{{asset("api/answer-the-button")}}';
-            $.post( url ,data,  function(result) {
-                if(result.point_deepview){
-                    $('.point_deepview').html(result.point_deepview);
-                }
+            if(type == 'click'){
+                $.post( url ,data,  function(result) {
+                    if(result.point_deepview){
+                        $('.point_deepview').html(result.point_deepview);
+                    }
+                    var key_new = parseInt(key)+1;
+                    // console.log(key_new +'fff'+ count)
+                    if(key_new  <= count){
+                        $('.question_button').css('display','none');
+                        $('.question_button-'+key_new).css('display','block');
+                    }
+                    $('#'+question_modal).modal('hide');
+                    // $('#deepModal').modal('show');
+                    // $('.deepview_modal_head').html(result.mess_title);
+                    // $('.deepview_modal_body').html(result.mess);
+                    if(result.result_b == 'true'){
+                        $('#audio_true').get(0).play();
+                    }else{
+                        $('#audio_false').get(0).play();
+                    }
+                });
+            }else{
+
                 var key_new = parseInt(key)+1;
                 // console.log(key_new +'fff'+ count)
                 if(key_new  <= count){
@@ -409,15 +428,7 @@
                     $('.question_button-'+key_new).css('display','block');
                 }
                 $('#'+question_modal).modal('hide');
-                // $('#deepModal').modal('show');
-                // $('.deepview_modal_head').html(result.mess_title);
-                // $('.deepview_modal_body').html(result.mess);
-                if(result.result_b == 'true'){
-                    $('#audio_true').get(0).play();
-                }else{
-                     $('#audio_false').get(0).play();
-                }
-            });
+            }
         }
     </script>
 @else
