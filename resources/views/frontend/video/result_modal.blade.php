@@ -40,7 +40,7 @@
                                     </div>
                                     <div class="col-6">
                                         <div class="text-center bg-yellow-nhat radius-15 SVN-Volte-Rounded-Bold py-1">
-                                            <div>Quy đổi thành tiền:</div>
+                                            <div class="title-socre">Quy đổi thành tiền:</div>
                                             <div class="score"><span class="text-danger">{{number_format($price)}}</span> <span class="dong">đ</span></div>
                                         </div>
                                     </div>
