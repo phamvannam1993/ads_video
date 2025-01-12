@@ -104,10 +104,10 @@
 
                         <div class="footer2454" @if(isset($hide_footer)) style="display: none" @endif>
                             <div class="row justify-content-center text-white">
-                                <div class="col-3">
+                                <div class="col-3" style="padding-right: 3px">
                                     <div><a href="{{asset('')}}"><img src="{{asset('theme/logo.png')}}" class="w-100"></a></div>
                                 </div>
-                                <div class="col-9">
+                                <div class="col-9" style="padding-left: 3px">
                                     Công ty Cổ phần Tập đoàn Cung ứng nguồn nhân lực JHL Việt Nam <br>
                                     41 Lê Hồng Phong, Điện Biên, Ba Đình, Hà Nội.
                                 </div>

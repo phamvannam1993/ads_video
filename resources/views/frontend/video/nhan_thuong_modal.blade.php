@@ -1,8 +1,12 @@
 <div class="modal fade" id="nhan_thuong_Modal" tabindex="-1" aria-labelledby="nhan_thuong_ModalLabel" aria-hidden="true" data-bs-backdrop="static">
         <div class="modal-dialog">
             <div class="modal-content" id="bgr">
+                <div class="but-close">
+                    <img src="{{asset('theme/close.png')}}" height="30px" data-bs-dismiss="modal" aria-label="Close">
+                </div>
                 <div class="modal-body text-center  p-4">
-                    <div class="">
+
+                    <div >
                         <img src="{{asset('theme/log-mau.png')}}"   height="70px">
                     </div>
                    <div class="px-3 SVN-Volte-Rounded-Bold">
@@ -21,3 +25,4 @@
             </div>
         </div>
     </div>
+

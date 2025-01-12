@@ -6,13 +6,17 @@ body {
 
 .body-video {
     background-color: #F5821F;
-    padding: 5px 20px;
+    padding: 5px 0px;
 }
 .point-modal {
     background-color: #FFF;
     border-radius: 20px;
-    padding: 10px;
+
     box-shadow: 0px 3px 0px 0px #e5e5e5;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    display: flex;
 }
 #btbg , #btbg2 {
     background-size: 100% 100%;
@@ -20,7 +24,10 @@ body {
     font-weight: bold;
     width: 165px;
 }
+body {
 
+    background-color: #F5821F;
+}
 #bgr {
     background-size: 100% 100%;
     background-color: unset !important;
@@ -30,6 +37,11 @@ body {
     width: auto;
     background-repeat: no-repeat;
     padding-top: 130px;
+}
+.but-close {
+    position: absolute;
+    right: 10px;
+    z-index: 999;
 }
 .btn-white {
      box-shadow: 0px 3px 0px 0px #e5e5e5;
@@ -61,7 +73,7 @@ body {
     max-width: 100%;
 }
 .video-des {
-    font-size: 18px;
+    font-size: 16px;
 }
 .point-modal-title {
     text-align: center;
@@ -71,15 +83,17 @@ body {
     border-radius: 20px;
     font-family: SVN-Volte-Rounded-Bold;
     box-shadow: 0px 3px 0px 0px #E59C00;
+    display: inline;
+    font-size: 13px;
+    padding: 5px 10px;
 }
 .point-modal-content {
-     border-radius: 20px;
+    border-radius: 20px;
+    margin: 0px 5px;
     height: 50px;
     text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 40px;
+    width: 29%;
+    font-size: 30px;
     font-family: SVN-Volte-Rounded-Bold;
 }
 .dong {
@@ -210,7 +224,7 @@ table thead {
     font-size: 20px;
 }
 .question_modal_body {
-    padding: 20px 40px;
+    padding: 10px 10px;
 }
 
 
@@ -247,6 +261,8 @@ table thead {
 #nut_bam {
     cursor: pointer;
     border-radius: 200px;
+    display: inline;
+    padding: 0px 40px;
 }
 .a-top-menu:hover {
     color: #fff;
@@ -427,7 +443,7 @@ table.table-pointer {
 
 }
 .like-mod {
-    background-color: #e4f5ff;
+    background-color: #fff;
     padding: 10px;
     border-radius: 10px;
 }
@@ -626,7 +642,7 @@ hr.course-mod-hr {
 
 }
 #vid {
-    height:300px;
+    height:280px;
     background:  #f5821f;
     border-radius: 15px;
 }
@@ -764,7 +780,7 @@ hr.course-mod-hr {
 }
 .button_answer {
 
-    font-size: 30px;
+    font-size: 25px;
 }
 .pr{
     position: relative;
@@ -839,7 +855,7 @@ hr.course-mod-hr {
 
 
     #vid {
-        height: 340px;
+        height: 280px;
     }
     .table-pointer-th {
         padding: 3px 5px;
@@ -865,7 +881,7 @@ hr.course-mod-hr {
         padding: 2px 5px 8px 9px;
     }
     #vid {
-        height: 340px;
+        height: 280px;
     }
     .social_mod img {
         width: 98%;

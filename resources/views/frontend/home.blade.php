@@ -3,13 +3,13 @@
 <div class="row justify-content-center">
     <div class="col-md-12">
         <div class="auth-name text-white  text-center">
-            <div class="video-des">Chúc mừng bạn đã may mắn nhận<br /> được thông tin này.</div>
+            <div class="video-des">Chúc mừng bạn đã may mắn nhận được thông tin này.</div>
         </div>
         <div class="my-3">
             <img src="{{asset('theme/home.png')}}" class="w-100 radius-20">
         </div>
         <div class="my-3">
-            <div class="tut bg-white px-3 py-1 radius-20">
+            <div class="tut bg-white px-3 py-2 radius-20">
                 <div class="tut-title text-center SVN-Volte-Rounded-Bold radius-20 py-1">
                     HÃY TẬP TRUNG XEM VIDEO DƯỚI ĐÂY
                 </div>

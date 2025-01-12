@@ -244,8 +244,7 @@ class Controller extends BaseController
         }
 
         $user = User::where('id',Auth::user()->id)->first();
-        $mess = '';
-        if($user -> name == ''){
+
             $user -> email = $request ->tel;
             $user -> password = bcrypt('aiwow@123@');
             $user -> user_type_id = 5;
@@ -257,9 +256,9 @@ class Controller extends BaseController
             $user -> address = $request -> address;
             $user -> status = 'on';
             $user -> save();
-            $mess = 'Bạn đã đăng ký thành công';
-        }
-        return redirect('/vq'.'#result_Modal')->with('alert', $mess);
+
+
+        return redirect('/info-user'.'#nhan_thuong_Modal')->with('alert', '');
     }
     public function get_regis_ads(){
 

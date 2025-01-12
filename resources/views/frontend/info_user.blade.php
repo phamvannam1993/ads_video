@@ -3,8 +3,7 @@
 <div class="row justify-content-center">
     <div class="col-md-12">
         <div class="auth-name text-white  text-center">
-            <div class="video-des">Để nhận phần thưởng, vui lòng </div>
-            <div class="video-des">cung cấp đủ các thông tin sau:</div>
+            <div class="video-des">Để nhận phần thưởng, vui lòng cung cấp đủ các thông tin sau:</div>
         </div>
 
         <div class="my-3">
@@ -17,7 +16,7 @@
                     </div>
                     <div class="form-group mt-2">
                         <label class=" mb-1">Địa chỉ</label>
-                        <input  value="{{Auth::user()->address}}" name="address" maxlength="10" minlength="10" type="text" class="form-control rounded-pill" required>
+                        <input  value="{{Auth::user()->address}}" name="address"  type="text" class="form-control rounded-pill" required>
                     </div>
                     <div class="form-group mt-2">
                         <label class=" mb-1">Số điện thoại</label>
@@ -38,7 +37,7 @@
                         <input  value="{{Auth::user()->job}}" name="job"  type="text" class="form-control rounded-pill" required>
                     </div>
                     <div class="form-group mt-3 text-center">
-                        <button type="submit" class="btn bg-white color-orgin radius-15 SVN-Volte-Rounded-Bold" id="btbg">GỬI</button>
+                        <button type="submit" class="btn bg-white color-orgin radius-15 SVN-Volte-Rounded-Bold px-5" >GỬI</button>
                     </div>
                 </form>
             </div>
@@ -49,5 +48,7 @@
 </div>
 <!-- modau  xem ket qua  -->
 @include('frontend/video/result_modal')
+<!-- modau  xem ket qua  -->
+@include('frontend/video/nhan_thuong_modal')
 @endsection('content')
 

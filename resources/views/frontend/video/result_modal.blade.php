@@ -2,7 +2,7 @@
         <div class="modal-dialog">
             <div class="modal-content" id="bgr">
                 <div class="modal-body">
-                    <div class="  p-4">
+                    <div class="  p-2">
                             <form class="form-signin" action="{{asset('regis-ads')}}" method="POST" >
                             <input type="hidden" name="_token" value="{{csrf_token()}}">
 
@@ -31,7 +31,7 @@
                                 <div class="row">
                                     <div class="col-6">
                                         <div class="text-center bg-yellow-nhat radius-15 SVN-Volte-Rounded-Bold py-1">
-                                            <div>Số điểm bạn đạt được:</div>
+                                            <div>Số điểm đạt được:</div>
                                             <div class="score"><span class="text-danger">{{$user_point_total}}</span>/{{$tong_diem}}</div>
                                         </div>
                                     </div>
@@ -57,7 +57,7 @@
                                         <div class="col-12 text-center">
                                             <a href="{{asset('vq')}}" class="btn text-white"  id="btbg">XEM LẠI VIDEO</a>
                                         </div>
-                                        <div>để có cơ hội nhận phần thưởng cao nhất: 100.000đ</div>
+                                        <div class="text-center">để có cơ hội nhận phần thưởng cao nhất: 100.000đ</div>
                                     @else
                                         <div class="col-6">
                                             <a href="{{asset('info-user')}}" class="btn text-white"  id="btbg">NHẬN THƯỞNG</a>
@@ -65,7 +65,7 @@
                                         <div class="col-6 text-end">
                                             <a href="{{asset('vq')}}" class="btn text-white"  id="btbg">XEM LẠI VIDEO</a>
                                         </div>
-                                        <div>để có cơ hội nhận phần thưởng cao nhất: 100.000đ</div>
+                                        <div class="text-center">để có cơ hội nhận phần thưởng cao nhất: 100.000đ</div>
                                     @endif
                                 </div>
                             </div>

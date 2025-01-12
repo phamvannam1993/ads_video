@@ -25,7 +25,7 @@
             <div class="question_modal_footer">
 
                 <div class="  text-end">
-                    <button type="button" class="btn btn-primary  rounded-pill px-4 fw-bold" data-bs-dismiss="modal">Tiếp theo</button>
+                    <button type="button" class="btn   rounded-pill px-4 fw-bold point-modal-title" data-bs-dismiss="modal">Tiếp theo</button>
                     </div>
 
             </div>
