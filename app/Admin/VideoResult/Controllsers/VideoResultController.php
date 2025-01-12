@@ -49,16 +49,16 @@ class VideoResultController extends Controller {
             $tong_diem = M_question::where('video_id',$video_id)->where('course_id', $request->course_id)->get()->sum('point_false');
 
         }
-    
+
         if($request->search){
-            $student_list = $student_list->where('title','like',"%$request->search%");
+            $student_list = $student_list->where('name','like',"%$request->search%");
         }
         $student_list = $student_list->paginate(100);
 
         if($request -> export == 'on'){
             return $this->get_export($student_list, $request->course_id);
         }
- 
+
         return view('VideoResult::index',[ 'tong_diem' => $tong_diem, 'sort' => $sort, 'sort_type' => $sort_type, 'g_filter' => $g_filter, 'course_filter' => $course_filter, 'course_list' =>$course_list,'course_id' => $request->course_id,  'search'=>$request->search, 'display'=>$request->display, 'student_list' => $student_list,'title'=>'Danh sách đăng ký']);
     }
 
@@ -69,8 +69,8 @@ class VideoResultController extends Controller {
         $video = M_video::where('course_id',$course_id)->first();
         $student = User::where('id',$user_id)->first();
         $question_list = M_question::where('video_id', $video->id)->paginate(50);
-        
- 
+
+
         return view('VideoResult::result',['user_id' => $user_id, 'video_id' => $video->id, 'question_list'=> $question_list,'course_id' => $course_id, 'student' => $student,'title'=>'Câu trả lời: '.$student->name]);
     }
 
@@ -81,7 +81,7 @@ class VideoResultController extends Controller {
         }
 
          $student_course = $student_course->delete();
-        
+
 
         return redirect()->back()->with('alert', 'Xóa học viên thành công');
     }
@@ -89,7 +89,7 @@ class VideoResultController extends Controller {
 
         foreach($student_list  as $key => $val){
             $stt = $key +1;
-            // nhom  
+            // nhom
             $student_group_id = '';
             $group_name = '';
             $user_student_group_DB = M_user_student_group::where('user_id',$val->id)->where('course_id', $course_id)->first();
@@ -101,28 +101,28 @@ class VideoResultController extends Controller {
                 }
             }
             //cach hoc
-            $cach_hoc = ''; 
+            $cach_hoc = '';
             if($val->study_type == 'cam_ket'){
                 $cach_hoc = 'Cam kết';
             }
             if($val->study_type == 'tu_do'){
                 $cach_hoc = 'Tự do';
             }
-            // ngay 
+            // ngay
             $date = date_create($val -> created_at);
             $date_format =  date_format($date,'d/m/Y').' - '.date_format($date,'H:i:s');
-           
+
             $data[] = array(
                 "STT" => $stt,
                 "Họ tên"=>html_entity_decode($val->name),
                 "Điện thoại"=>$val->tel,
                 "Tài khoản"=>html_entity_decode($val->email),
-                
+
                 "Email"=>html_entity_decode($val->email_2),
                 "Mã"=>html_entity_decode($val->code),
                 "Nhóm"=>html_entity_decode($group_name),
                 "Tỉnh"=>html_entity_decode($val->tinh_name),
-                
+
                 "Miền"=>html_entity_decode($val->mien),
                 "Cách học"=>html_entity_decode($cach_hoc),
                 "Ngày "=>html_entity_decode($date_format),
@@ -132,7 +132,7 @@ class VideoResultController extends Controller {
                 "id"=>$val->id,
             );
         }
-         
+
        return view('VideoResult::export',['student_list'=>$student_list,'data'=>$data]);
      }
 
@@ -141,15 +141,15 @@ class VideoResultController extends Controller {
         $course_id = $request->course_id;
         $group_id = $request->group_id;
 
-     
+
          M_user_student_group::where('user_id',$user_id)->where('course_id',$course_id)->delete();
-    
+
         $group = new M_user_student_group();
         $group -> user_id = $user_id;
         $group -> course_id = $course_id;
         $group -> student_group_id = $group_id;
         $group -> status = 'on';
-    
+
         $group -> save();
 
         return  $group;

@@ -57,7 +57,7 @@
 
                             <th>Media</th>
                             <th>Kết quả</th>
-                           
+
                             <th></th>
                             <th>id</th>
                         </tr>
@@ -84,16 +84,16 @@
                                 <div>
                                     <a href="{{asset('admin/course/video?course_id='.$val->id)}}"> Danh sách video</a>
                                 </div>
-                            
+
                             </td>
                             {{-- hoc vien  --}}
                             <td>
                                 <div>
                                     <a href="{{asset('admin/video_result?course_id='.$val->id)}}"> Kết quả đăng ký</a>
                                 </div>
-                              
+
                             </td>
-                            
+
                             <td>
                                <div class="admin-action">
                                   <!-- trang thai -->
@@ -108,9 +108,9 @@
                                    <?php } ?>
                                    <a href="<?php echo asset('admin/course/edit/'.$val->id) ?>" data-toggle="modal" class="btn btn-sm btn-primary"><i class="fa fa-edit"></i> Sửa</a>
                                   <!-- sao chep -->
-                                   <a  href="<?php echo asset('admin/course/copy/'.$val->id) ?>" class="btn btn-sm btn-info"  >
+                                   {{-- <a  href="<?php echo asset('admin/course/copy/'.$val->id) ?>" class="btn btn-sm btn-info"  >
                                        <i class="fa fa-copy"></i> Sao chép
-                                   </a>
+                                   </a> --}}
                                   <!-- xoa -->
                                    <a  href="#" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#del_<?php echo $val -> id ?>" >
                                        <i class="fa fa-trash"></i> Xóa
