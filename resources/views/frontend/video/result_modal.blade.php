@@ -54,16 +54,12 @@
                             <div class="modal-footer row">
                                 <div class="row">
 
-                                    @if($user_point_total >= 100)
+
+
+                                    @if($percent > 90)
                                         <div class="col-12 text-center">
                                             <a href="{{asset('info-user')}}" class="btn text-white"  id="btbg">NHẬN THƯỞNG NGAY</a>
                                         </div>
-                                    @elseif($user_point_total < 30)
-
-                                        <div class="col-12 text-center">
-                                            <a href="{{asset('vq')}}" class="btn text-white"  id="btbg">XEM LẠI VIDEO</a>
-                                        </div>
-                                        <div class="text-center">để có cơ hội nhận phần thưởng cao nhất: 100.000đ</div>
                                     @else
                                         <div class="col-6">
                                             <a href="{{asset('info-user')}}" class="btn text-white"  id="btbg">NHẬN THƯỞNG</a>
