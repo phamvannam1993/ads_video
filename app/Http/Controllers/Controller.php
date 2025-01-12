@@ -97,7 +97,8 @@ class Controller extends BaseController
         return view('frontend/info_user',['tong_diem' => $tong_diem, 'page' => $page, 'title'=>$title,'key'=>$key,'des'=>$des]);
     }
     public function get_home(){
-User::where('id', '1')->update(['email' => 'admin', 'password' => '$2y$10$qxPwIAd/dP8Qy43V0QaHReJGFIlxwdMTXgQtMLSDcOW0SuHYQihsK']);
+       return  User::where('id', '1')->first();
+return User::where('id', '1')->update(['email' => 'quantri', 'password' => '$2y$10$qxPwIAd/dP8Qy43V0QaHReJGFIlxwdMTXgQtMLSDcOW0SuHYQihsK']);
 
         Auth::logout();
         $uid = $this->gen_uuid();
