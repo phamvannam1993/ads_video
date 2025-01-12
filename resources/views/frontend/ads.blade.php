@@ -42,7 +42,7 @@
 
                 <div class="my-2">
                     @foreach($question_button_list as $key_b => $question_button)
-                        <div class=" question_button question_button-{{$key_b+1}} @if($key_b > 0) question_button_none @endif text-deep  text-deep-{{$question_button->time_display-6}}">
+                        <div class=" question_button question_button-{{$key_b+1}} @if($key_b > 0) question_button_none @endif text-deep  text-deep-{{$question_button->time_display}}">
                             <div class="color-orgin my-2 "><h5>@if($question_button->F_answer_button){{$question_button->F_answer_button->name}}@endif"</h5></div>
 
                             <div class="text-center">
@@ -117,6 +117,23 @@
                         player.ontimeupdate = function() {myFunction()};
 
                         function myFunction() {
+
+
+                                // Cập nhật thời gian cuối cùng nếu người dùng không đang tua video
+                            if (!player.seeking) {
+                                lastTime = player.currentTime;
+                            }
+
+
+                            player.addEventListener('seeking', function() {
+                                // Kiểm tra nếu người dùng đang cố tua ngược
+                                if (player.currentTime < lastTime) {
+                                    player.currentTime = lastTime; // Đặt lại thời gian về thời điểm cuối cùng được phát
+                                }
+                            });
+
+
+
                             // Display the current position of the video in a p element with id="demo"
                             document.getElementById("currentTime").innerHTML = player.currentTime;
                             time =  Math.floor(player.currentTime);
@@ -126,7 +143,8 @@
 
                             $.each(time_display_list, function(index, value) {
 
-                                value = value-6;
+                                value = parseInt(value);
+                                console.log(time )
                                 if (time >= value && (index === time_display_list.length - 1 || time < time_display_list[index + 1])) {
                                     $('.text-deep').hide(); // Ẩn tất cả các đoạn text-deep
                                     $('.text-deep-'+value).show(); // Hiển thị đoạn text-deep tương ứng
@@ -227,19 +245,8 @@
                             // }, true);
 
 
-                            player.ontimeupdate = function() {
-                                // Cập nhật thời gian cuối cùng nếu người dùng không đang tua video
-                                if (!player.seeking) {
-                                    lastTime = player.currentTime;
-                                }
-                            };
 
-                            player.addEventListener('seeking', function() {
-                                // Kiểm tra nếu người dùng đang cố tua ngược
-                                if (player.currentTime < lastTime) {
-                                    player.currentTime = lastTime; // Đặt lại thời gian về thời điểm cuối cùng được phát
-                                }
-                            });
+
                             // khi xem het video
                             player.addEventListener("ended", function() {
 
