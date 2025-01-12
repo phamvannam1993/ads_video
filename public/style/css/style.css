@@ -269,7 +269,7 @@ table thead {
     cursor: pointer;
     border-radius: 200px;
     display: inline;
-    padding: 8px 50px;
+    padding: 5px 50px;
     margin-top: 3px;
 }
 .a-top-menu:hover {
