@@ -52,7 +52,7 @@
                                 <div class="row">
 
                                     @if($user_point_total >= 100)
-                                        <div class="col-6 text-center">
+                                        <div class="col-12 text-center">
                                             <a href="{{asset('info-user')}}" class="btn text-white"  id="btbg">NHẬN THƯỞNG NGAY</a>
                                         </div>
                                     @elseif($user_point_total < 30)

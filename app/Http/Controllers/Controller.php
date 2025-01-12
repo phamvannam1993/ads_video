@@ -196,7 +196,7 @@ class Controller extends BaseController
         $question_button_list = M_question::where('video_id',$video_id)->where('question_type','button')->orderby('id','asc')->get();
         $video_relate = M_video::where('course_id',$video->course_id)->where('id','!=',$video_id)->where('status','on')->get();
         $comment_list = M_comment::where('video_id',$video->id)->where('parent_id',0)->where('status','on')->orderby('id','desc')->paginate(20);
-
+        $time_display_list = M_question::where('video_id',$video_id)->where('question_type','button')->orderby('id','asc')->get()->pluck('time_display')->toArray();
         $tong_diem = M_question::where('video_id',$video_id)->where('course_id', $course_id)->get()->sum('point_false');
 
         if($video->title_seo == ''){
@@ -212,7 +212,7 @@ class Controller extends BaseController
         //key
         $key = $video->key_seo;
 
-       return view('frontend/ads',['tong_diem' => $tong_diem, 'time_view' =>$time_view, 'course' =>$course, 'question_list' => $question_list,'comment_list' =>$comment_list,  'question_button_list' =>$question_button_list,  'video_relate'=>$video_relate,  'title'=>$title,'key'=>$key,'des'=>$des,  'video' =>$video]);
+       return view('frontend/ads',['time_display_list' =>$time_display_list, 'tong_diem' => $tong_diem, 'time_view' =>$time_view, 'course' =>$course, 'question_list' => $question_list,'comment_list' =>$comment_list,  'question_button_list' =>$question_button_list,  'video_relate'=>$video_relate,  'title'=>$title,'key'=>$key,'des'=>$des,  'video' =>$video]);
     }
 
     public function gen_uuid() {

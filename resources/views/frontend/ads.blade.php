@@ -42,13 +42,16 @@
 
                 <div class="my-2">
                     @foreach($question_button_list as $key_b => $question_button)
-                        <div class=" question_button question_button-{{$key_b+1}} @if($key_b > 0) question_button_none @endif">
-                            <div class="color-orgin text-deep my-2"><h5>"@if($question_button->F_answer_button){{$question_button->F_answer_button->name}}@endif"</h5></div>
+                        <div class=" question_button question_button-{{$key_b+1}} @if($key_b > 0) question_button_none @endif text-deep  text-deep-{{$question_button->time_display-10}}">
+                            <div class="color-orgin my-2 "><h5>@if($question_button->F_answer_button){{$question_button->F_answer_button->name}}@endif"</h5></div>
+
                             <div class="text-center">
-                                <div class="w-100 button_answer  point-modal-title time_video_button point-modal-title text-white" data-question_id="{{$question_button->id}}" data-question_type="button" data-key="{{$key_b+1}}" data-count="{{$question_button_list->count()}}" id="nut_bam"  >CHỌN</div>
+                                <div class="w-100 button_answer  point-modal-title time_video_button point-modal-title text-white" data-question_id="{{$question_button->id}}" data-question_type="button" data-key="{{$key_b+1}}" data-count="{{$question_button_list->count()}}" id="nut_bam">CHỌN</div>
+                            </div>
                         </div>
-                        </div>
+
                     @endforeach
+
                 </div>
 
             </div>
@@ -117,6 +120,23 @@
                             // Display the current position of the video in a p element with id="demo"
                             document.getElementById("currentTime").innerHTML = player.currentTime;
                             time =  Math.floor(player.currentTime);
+
+                            // chuyen tua khoa
+                            var time_display_list = @json($time_display_list);
+
+                            $.each(time_display_list, function(index, value) {
+
+                                value = value-10;
+                                if (time >= value && (index === time_display_list.length - 1 || time < time_display_list[index + 1])) {
+                                    $('.text-deep').hide(); // Ẩn tất cả các đoạn text-deep
+                                    $('.text-deep-'+value).show(); // Hiển thị đoạn text-deep tương ứng
+
+                                    console.log('.text-deep-'+value);
+                                }
+                            });
+
+
+
                             var time_video_total = Math.floor(player.duration);
                             var time_view_db = '{{$time_view}}';
                             // luu thoi gian xem video
@@ -248,19 +268,21 @@
         $('.button_reply').click(function(){
             // kiem tra xem da tra loi dung chua
             var check_answer_right = $(this).attr('data-answer_action');
+            var question_modal = $(this).attr('data-questionModal');
             // cho ca true va false qua
-            if(check_answer_right == 'true' || check_answer_right == 'false'){
-                var question_modal = $(this).attr('data-questionModal');
-                $('#'+question_modal).modal('hide');
-                var player = document.getElementById("vid");
-                player.play();
-            }
+            // if(check_answer_right == 'true' || check_answer_right == 'false'){
+            //     var question_modal = $(this).attr('data-questionModal');
+            //     $('#'+question_modal).modal('hide');
+            //     var player = document.getElementById("vid");
+            //     player.play();
+            // }
 
             var user_id = '{{Auth::user()->id}}';
             var question_id = $(this).attr('data-question_id');
             var question_type = $(this).attr('data-question_type');
             var time_display = $(this).attr('data-timeDisplay');
             var video_id = '{{$video->id}}';
+
             if(question_type== 'choice'){
                 var answer = $("input[name='anwser_choice_"+question_id+"']:checked").val();
 
@@ -296,9 +318,10 @@
                         $('.answer_des_'+question_id).html('<p class="'+color+'">'+result.answer_des+'</p>');
 
                     }
-                    if(result.mess){
-                        $('.result_'+question_id).html('<p class="'+color+'"><b>'+result.mess+'</b></p>');
-                    }
+                    // hien thi thong bao
+                    // if(result.mess){
+                    //     $('.result_'+question_id).html('<p class="'+color+'"><b>'+result.mess+'</b></p>');
+                    // }
                     if(result.point_knowledge >= 0){
 
                          $('.point_knowledge').html(result.point_knowledge);
@@ -307,8 +330,8 @@
                     // them thuoc tinh vao nut bam
                     $('.button_reply_'+question_id).attr('data-answer_action', result.result_b );
                     //an cau hoi
-                    $('.question_row_'+time_display).css('display','none');
-                    console.log('.question_row_'+time_display);
+                    // $('.question_row_'+time_display).css('display','none');
+                    $('#'+question_modal).modal('hide');
 
                 }else {
                     alert('Lỗi từ máy tính của bạn, vui lòng kiếm trả lại interner');
@@ -329,6 +352,7 @@
              // thoi gian tra loivideo
             var time = $(this).attr('data-time');
             var answer = time;
+            var question_modal = $(this).attr('data-questionModal');
             data = {
                 _token: '{{csrf_token()}}',
                 question_id: question_id,
@@ -349,10 +373,10 @@
                     $('.question_button').css('display','none');
                     $('.question_button-'+key_new).css('display','block');
                 }
-
-                $('#deepModal').modal('show');
-                $('.deepview_modal_head').html(result.mess_title);
-                $('.deepview_modal_body').html(result.mess);
+                $('#'+question_modal).modal('hide');
+                // $('#deepModal').modal('show');
+                // $('.deepview_modal_head').html(result.mess_title);
+                // $('.deepview_modal_body').html(result.mess);
                 console.log(result);
                 if(result.result_b == 'true'){
                     $('#audio_true').get(0).play();
