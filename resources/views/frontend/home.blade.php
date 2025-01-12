@@ -13,17 +13,17 @@
                 <div class="tut-title text-center SVN-Volte-Rounded-Bold radius-20 py-1">
                     HÃY TẬP TRUNG XEM VIDEO DƯỚI ĐÂY
                 </div>
-                <div class="tut-step color-orgin SVN-Volte-Rounded-Bold mt-3">
+                <div class="tut-step color-orgin SVN-Volte-Rounded-Bold mt-1">
                     <div class="my-2">1. Chọn từ khoá</div>
                     <div class="my-2">2. Trả lời câu hỏi</div>
                     <div class="my-2">3. Nhận phần thưởng tiền mặt ngay</div>
                 </div>
             </div>
         </div>
-        <div class="my-2 text-center SVN-Volte-Rounded-Bold text-white">
+        <div class="my-1 text-center SVN-Volte-Rounded-Bold text-white">
             Dễ dàng, thú vị, phần thưởng <br> hấp dẫn đang chờ bạn!
         </div>
-        <div class="my-2 text-center">
+        <div class="my-1 text-center">
 
             <a href="{{asset('vq')}}" class="btn bg-white radius-30 btn-white color-orgin SVN-Volte-Rounded-Bold px-4"> XEM NGAY</a>
         </div>
