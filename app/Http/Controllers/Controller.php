@@ -88,7 +88,7 @@ class Controller extends BaseController
 
         $video = M_video::where('course_id', $course_id)->first();
         $video_id =  $video->id;
-        $tong_diem = M_question::where('video_id',$video_id)->where('course_id', $course_id)->get()->sum('point_false');
+        $tong_diem = M_question::where('video_id',$video_id)->where('course_id', $course_id)->get()->sum('point_true');
         $title = 'Trang chủ';
         $key = '';
         $des = 'Điền thông tin';
