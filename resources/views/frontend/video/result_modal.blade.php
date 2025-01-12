@@ -1,6 +1,9 @@
 <div class="modal fade" id="result_Modal" tabindex="-1" aria-labelledby="result_ModalLabel" aria-hidden="true" data-bs-backdrop="static">
         <div class="modal-dialog">
             <div class="modal-content" id="bgr">
+                <div class="but-close">
+                    <img src="{{asset('theme/close.png')}}" height="30px" data-bs-dismiss="modal" aria-label="Close">
+                </div>
                 <div class="modal-body">
                     <div class="  p-2">
                             <form class="form-signin" action="{{asset('regis-ads')}}" method="POST" >

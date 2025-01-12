@@ -24,7 +24,7 @@ class QuestionController extends Controller
         $app_id = $request->app_id;
         $user = User::find($user_id);
 
-       
+
 
         $question = M_question::find($question_id);
         $result_b = 'false';
@@ -47,7 +47,7 @@ class QuestionController extends Controller
 
             // luu cau tra loi
             $point_db = M_user_point::where('user_id',$user_id)->where('video_id',$video_id)->where('question_id', $question_id)->first();
-            // kiem tra xem user  da tra loi cau hoi ha chua 
+            // kiem tra xem user  da tra loi cau hoi ha chua
             if(!$point_db){
                 $point_db = new M_user_point;
             }
@@ -59,7 +59,7 @@ class QuestionController extends Controller
                 $result_b = 'false';
             }
 
-           
+
             $point_db  -> user_id = $user_id;
             $point_db  -> video_id = $video_id;
             $point_db  -> question_id = $question_id;
@@ -73,8 +73,8 @@ class QuestionController extends Controller
 
             $point_deepview = $user->point_deepview;
 
-            //neu user chua tra loi 
-           
+            //neu user chua tra loi
+
             if($result_b == 'true'){
                 $point_question  = $question -> point_true;
                 // cong diem
@@ -88,19 +88,19 @@ class QuestionController extends Controller
                 }
                 $user -> point_deepview = $new_point_deepview;
             }
-            
-      
+
+
             $user-> save();
             $point_db -> point_deepview = $point_question;
             $point_db ->save();
-   
+
 
             if($result_b == 'true'){
                 $mess_title = '<span class="text-success">Bạn đã chọn từ khóa đúng</span>';
                 $mess = '<span class="text-success">Chúc mừng bạn được cộng '.$point_question.' điểm. <br /> Hãy tiếp tục tập trung để chọn đúng từ khóa</span>';
             }else{
-                $mess_title = '<span class="text-danger">Bạn đã chọn từ khóa sai</span>';
-                $mess = '<span class="text-danger">Bạn bị trừ '.$point_question.' điểm. <br /> Hãy tập trung để chọn đúng từ khóa và nhận được điểm thưởng</span>';
+                $mess_title = '<span class="color-orgin">Bạn đã chọn từ khóa sai</span>';
+                $mess = '<span class="color-orgin">Bạn bị trừ '.$point_question.' điểm. <br /> Hãy tập trung để chọn đúng từ khóa và nhận được điểm thưởng</span>';
             }
 
             $result['result_b'] = $result_b;
@@ -169,9 +169,9 @@ class QuestionController extends Controller
                 $new = 'true';
                 $point_db = new M_user_point;
             }
-             
 
-               
+
+
                 $point_db  -> new = $new;
                 $point_db  -> user_id = $user_id;
                 $point_db  -> video_id = $video_id;
@@ -189,12 +189,12 @@ class QuestionController extends Controller
                     $point_question =  (int)$question->point_true  - (int)$question->point_false;
                 }
 
-              
+
                 $point_db -> point_knowledge = $point_question;
                 $point_db ->save();
-                  // kiem tra kieu kien de luu  
+                  // kiem tra kieu kien de luu
                   $total_point_knowledge = M_user_point::where('user_id',$user_id)->where('video_id',$video_id)->get()->sum('point_knowledge');
-             
+
                 $user -> point_knowledge = $total_point_knowledge;
                 $user-> save();
             if($result_b == 'true'){
