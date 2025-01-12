@@ -148,9 +148,7 @@
 
                                 if (time_play == time_bam_false) {
 
-
                                     var question_id = $('.text-deep-'+value).data('question_id');
-
                                     var question_type = $('.text-deep-'+value).attr('data-question_type');
                                     var key = $('.text-deep-'+value).attr('data-key');
                                     var time = $('.text-deep-'+value).attr('data-time');
