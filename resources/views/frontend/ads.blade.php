@@ -42,11 +42,11 @@
 
                 <div class="my-2">
                     @foreach($question_button_list as $key_b => $question_button)
-                        <div class=" question_button question_button-{{$key_b+1}} @if($key_b > 0) question_button_none @endif text-deep  text-deep-{{$question_button->time_display}}">
+                        <div class=" question_button question_button-{{$key_b+1}} @if($key_b > 0) question_button_none @endif ">
                             <div class="color-orgin my-2 "><h5>@if($question_button->F_answer_button){{$question_button->F_answer_button->name}}@endif"</h5></div>
 
                             <div class="text-center">
-                                <div class="w-100 button_answer  point-modal-title time_video_button point-modal-title text-white" data-question_id="{{$question_button->id}}" data-question_type="button" data-key="{{$key_b+1}}" data-count="{{$question_button_list->count()}}" id="nut_bam">CHỌN</div>
+                                <div class="w-100 button_answer text-deep  text-deep-{{$question_button->time_display}} point-modal-title time_video_button point-modal-title text-white" data-question_id="{{$question_button->id}}" data-question_type="button" data-key="{{$key_b+1}}" data-count="{{$question_button_list->count()}}" id="nut_bam">CHỌN</div>
                             </div>
                         </div>
 
@@ -143,13 +143,21 @@
 
                             $.each(time_display_list, function(index, value) {
 
-                                value = parseInt(value);
-                                console.log(time )
-                                if (time >= value && (index === time_display_list.length - 1 || time < time_display_list[index + 1])) {
-                                    $('.text-deep').hide(); // Ẩn tất cả các đoạn text-deep
-                                    $('.text-deep-'+value).show(); // Hiển thị đoạn text-deep tương ứng
+                                var time_play = Math.floor(player.currentTime);
+                                var time_bam_false  = parseInt(value)+6;
 
-                                    console.log('.text-deep-'+value);
+                                if (time_play == time_bam_false) {
+
+
+                                    var question_id = $('.text-deep-'+value).data('question_id');
+
+                                    var question_type = $('.text-deep-'+value).attr('data-question_type');
+                                    var key = $('.text-deep-'+value).attr('data-key');
+                                    var time = $('.text-deep-'+value).attr('data-time');
+                                    var question_modal = $('.text-deep-'+value).attr('data-questionModal');
+                                    var count = $('.text-deep-'+value).attr('data-count');
+
+                                    button_answer_tr(question_id, question_type, key, time, question_modal, count);
                                 }
                             });
 
@@ -363,16 +371,25 @@
 
         // bam deeview
         $('.button_answer').click(function(){
-            var user_id = '{{Auth::user()->id}}';
-            var video_id = '{{$video->id}}';
             var question_id = $(this).attr('data-question_id');
             var question_type = $(this).attr('data-question_type');
             var key = $(this).attr('data-key');
-            var count = $(this).attr('data-count');
-             // thoi gian tra loivideo
             var time = $(this).attr('data-time');
-            var answer = time;
             var question_modal = $(this).attr('data-questionModal');
+            var count = $(this).attr('data-count');
+
+            button_answer_tr(question_id, question_type, key, time, question_modal, count);
+        });
+
+        function button_answer_tr (question_id, question_type, key, time, question_modal, count) {
+
+
+
+
+            var user_id = '{{Auth::user()->id}}';
+            var video_id = '{{$video->id}}';
+
+            var answer = time;
             data = {
                 _token: '{{csrf_token()}}',
                 question_id: question_id,
@@ -397,14 +414,13 @@
                 // $('#deepModal').modal('show');
                 // $('.deepview_modal_head').html(result.mess_title);
                 // $('.deepview_modal_body').html(result.mess);
-                console.log(result);
                 if(result.result_b == 'true'){
                     $('#audio_true').get(0).play();
                 }else{
                      $('#audio_false').get(0).play();
                 }
             });
-        });
+        }
     </script>
 @else
     <script>
