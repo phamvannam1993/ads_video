@@ -18,16 +18,19 @@
                                     $point_deepview = Auth::user()->point_deepview;
                                     $user_point_total = $point_knowledge+$point_deepview;
                                     $price = 0;
-                                    if($user_point_total >= 30 && $user_point_total < 60){
+
+                                    $percent = $user_point_total/$tong_diem*100;
+
+                                    if($percent <= 50){
                                         $price = 10000;
                                     }
-                                    if($user_point_total >= 60 && $user_point_total < 80){
+                                    if($percent > 50 && $percent < 70){
                                         $price = 20000;
                                     }
-                                    if($user_point_total >= 80 && $user_point_total < 100){
+                                    if($percent >= 70 && $percent <= 90){
                                         $price = 50000;
                                     }
-                                    if($user_point_total >= 100 ){
+                                    if($percent > 90 ){
                                         $price = 100000;
                                     }
                                 ?>
