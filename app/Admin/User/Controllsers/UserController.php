@@ -171,17 +171,10 @@ class UserController extends Controller {
             $this -> validate($request,
             [
                'email' => 'required|unique:users,email,'.$user->id,
-            'name' => 'required|min:2|max:38',
             ],
             [
                'email.required' => 'Bạn chưa nhập email thành viên',
                'email.unique' => 'Email thành viên đã tồn tại',
-
-
-
-               'name.required' => 'Bạn chưa nhập họ tên',
-               'name.min' => 'Họ tên quá ngắn, họ tên từ 2 - 38 ký tự',
-               'name.max' => 'Họ tên quá dài, họ tên từ 2 - 38 ký tự',
             ]);
          // checkbox neu sua mat khau
         if($request -> changepass == 'on'){
@@ -195,6 +188,8 @@ class UserController extends Controller {
         $user -> tel = $request -> tel;
         $user -> status = $request -> status;
         $user -> code = $request -> code;
+        $user -> point_knowledge = $request -> point_knowledge;
+        $user ->point_deepview = $request ->point_deepview;
 
         $user -> tel_zalo = $request->tel_zalo;
         $user -> name_zalo = $request->name_zalo;
