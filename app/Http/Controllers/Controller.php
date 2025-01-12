@@ -255,8 +255,10 @@ class Controller extends BaseController
 
         $user = User::where('id',Auth::user()->id)->first();
         if($user -> status == 'off'){
-            $user -> email = $request ->tel;
-            $user -> password = bcrypt('aiwow@123@');
+            if( $user ->user_type_id == '5'){
+                $user -> email = $request ->tel;
+                $user -> password = bcrypt('aiwow@123@');
+            }
             $user -> name = $request -> name;
             $user -> tel = $request -> tel;
             $user -> skill = $request -> skill;
