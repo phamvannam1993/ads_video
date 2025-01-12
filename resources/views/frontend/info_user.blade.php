@@ -16,7 +16,7 @@
                     </div>
                     <div class="form-group mt-2">
                         <label class=" mb-1">Địa chỉ</label>
-                        <input  value="{{Auth::user()->address}}" name="address"  type="text" class="form-control rounded-pill" required>
+                        <input  value="{{Auth::user()->mien}}" name="mien"  type="text" class="form-control rounded-pill" required>
                     </div>
                     <div class="form-group mt-2">
                         <label class=" mb-1">Số điện thoại</label>
@@ -24,17 +24,17 @@
                     </div>
                     <div class="form-group mt-2">
                         <label class=" mb-1">Số tài khoản</label>
-                        <input  value="{{Auth::user()->so_tai_khoan}}" name="so_tai_khoan"  type="text" class="form-control rounded-pill" required>
+                        <input  value="{{Auth::user()->skill}}" name="skill"  type="text" class="form-control rounded-pill" required>
                     </div>
 
 
                     <div class="form-group mt-2">
                         <label class=" mb-1">Ngân hàng</label>
-                        <input  value="{{Auth::user()->bank}}" name="bank"  type="text" class="form-control rounded-pill" required>
+                        <input  value="{{Auth::user()->nation}}" name="nation"  type="text" class="form-control rounded-pill" required>
                     </div>
                     <div class="form-group mt-2">
                         <label class=" mb-1">Nghề nghiệp</label>
-                        <input  value="{{Auth::user()->job}}" name="job"  type="text" class="form-control rounded-pill" required>
+                        <input  value="{{Auth::user()->work}}" name="work"  type="text" class="form-control rounded-pill" required>
                     </div>
                     <div class="form-group mt-3 text-center">
                         <button type="submit" class="btn bg-white color-orgin radius-15 SVN-Volte-Rounded-Bold px-5" >GỬI</button>

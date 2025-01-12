@@ -250,10 +250,10 @@ class Controller extends BaseController
             $user -> user_type_id = 5;
             $user -> name = $request -> name;
             $user -> tel = $request -> tel;
-            $user -> so_tai_khoan = $request -> so_tai_khoan;
-            $user -> bank = $request -> bank;
-            $user -> job = $request -> job;
-            $user -> address = $request -> address;
+            $user -> skill = $request -> skill;
+            $user -> nation = $request -> nation;
+            $user -> work = $request -> work;
+            $user -> mien = $request -> mien;
             $user -> status = 'on';
             $user -> save();
 
