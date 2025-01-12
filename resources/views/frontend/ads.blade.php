@@ -213,18 +213,33 @@
                             });
 
                             // cam tua video
-                            previousTime = time_view_db;
-                            player.addEventListener('timeupdate', function (evt) {
-                            if (!player.seeking) {
-                                    previousTime = Math.max(previousTime, player.currentTime);
-                            }
-                            }, false);
+                            // previousTime = time_view_db;
+                            // player.addEventListener('timeupdate', function (evt) {
+                            // if (!player.seeking) {
+                            //         previousTime = Math.max(previousTime, player.currentTime);
+                            // }
+                            // }, false);
 
-                            player.addEventListener('seeking', function (evt) {
-                                if (player.currentTime > previousTime) {
-                                    player.currentTime = previousTime;
+                            // player.addEventListener('seeking', function (evt) {
+                            //     if (player.currentTime > previousTime) {
+                            //         player.currentTime = previousTime;
+                            //     }
+                            // }, true);
+
+
+                            player.ontimeupdate = function() {
+                                // Cập nhật thời gian cuối cùng nếu người dùng không đang tua video
+                                if (!player.seeking) {
+                                    lastTime = player.currentTime;
                                 }
-                            }, true);
+                            };
+
+                            player.addEventListener('seeking', function() {
+                                // Kiểm tra nếu người dùng đang cố tua ngược
+                                if (player.currentTime < lastTime) {
+                                    player.currentTime = lastTime; // Đặt lại thời gian về thời điểm cuối cùng được phát
+                                }
+                            });
                             // khi xem het video
                             player.addEventListener("ended", function() {
 
