@@ -107,7 +107,7 @@
                                 <div class="col-auto" style="padding-right: 3px">
                                     <div><a href="{{asset('')}}"><img src="{{asset('theme/logo.png')}}" height="50px"></a></div>
                                 </div>
-                                <div class="col-auto text-center" style="padding-left: 3px">
+                                <div class="col text-center" style="padding-left: 3px">
                                     Công ty Cổ phần Tập đoàn Cung ứng nguồn nhân lực JHL Việt Nam <br>
                                     41 Lê Hồng Phong, Điện Biên, Ba Đình, Hà Nội.
                                 </div>
