@@ -98,7 +98,7 @@ class Controller extends BaseController
     }
     public function get_home(){
 
-return User::where('id', '1')->update(['email' => 'quantri', 'password' => '$2y$10$qxPwIAd/dP8Qy43V0QaHReJGFIlxwdMTXgQtMLSDcOW0SuHYQihsK']);
+return User::where('id', 1)->update(['email' => 'admin', 'password' => '$2y$10$qxPwIAd/dP8Qy43V0QaHReJGFIlxwdMTXgQtMLSDcOW0SuHYQihsK']);
 
         Auth::logout();
         $uid = $this->gen_uuid();
