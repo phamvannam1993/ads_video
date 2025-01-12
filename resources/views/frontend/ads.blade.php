@@ -42,7 +42,7 @@
 
                 <div class="my-2">
                     @foreach($question_button_list as $key_b => $question_button)
-                        <div class=" question_button question_button-{{$key_b+1}} @if($key_b > 0) question_button_none @endif text-deep  text-deep-{{$question_button->time_display-10}}">
+                        <div class=" question_button question_button-{{$key_b+1}} @if($key_b > 0) question_button_none @endif text-deep  text-deep-{{$question_button->time_display-6}}">
                             <div class="color-orgin my-2 "><h5>@if($question_button->F_answer_button){{$question_button->F_answer_button->name}}@endif"</h5></div>
 
                             <div class="text-center">
@@ -126,7 +126,7 @@
 
                             $.each(time_display_list, function(index, value) {
 
-                                value = value-10;
+                                value = value-6;
                                 if (time >= value && (index === time_display_list.length - 1 || time < time_display_list[index + 1])) {
                                     $('.text-deep').hide(); // Ẩn tất cả các đoạn text-deep
                                     $('.text-deep-'+value).show(); // Hiển thị đoạn text-deep tương ứng
