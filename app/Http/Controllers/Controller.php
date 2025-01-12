@@ -250,7 +250,7 @@ class Controller extends BaseController
             $user -> user_type_id = 5;
             $user -> name = $request -> name;
             $user -> tel = $request -> tel;
-            $user -> bank_stk = $request -> bank_stk;
+            $user -> so_tai_khoan = $request -> so_tai_khoan;
             $user -> bank = $request -> bank;
             $user -> job = $request -> job;
             $user -> address = $request -> address;

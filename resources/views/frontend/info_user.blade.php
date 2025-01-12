@@ -24,7 +24,7 @@
                     </div>
                     <div class="form-group mt-2">
                         <label class=" mb-1">Số tài khoản</label>
-                        <input  value="{{Auth::user()->bank_stk}}" name="bank_stk"  type="text" class="form-control rounded-pill" required>
+                        <input  value="{{Auth::user()->so_tai_khoan}}" name="so_tai_khoan"  type="text" class="form-control rounded-pill" required>
                     </div>
 
 

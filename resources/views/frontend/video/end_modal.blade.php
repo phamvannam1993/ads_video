@@ -34,7 +34,7 @@
                                            </div>
                                            <div class="col-6">
                                                 <label class=" mb-1">Số tài khoản</label>
-                                                <input name="bank_stk"  type="text" class="form-control rounded-pill" required>
+                                                <input name="so_tai_khoan"  type="text" class="form-control rounded-pill" required>
                                            </div>
                                         </div>
                                     @else
