@@ -34,7 +34,7 @@
                                 <div class="row">
                                     <div class="col-6">
                                         <div class="text-center bg-yellow-nhat radius-15 SVN-Volte-Rounded-Bold py-1">
-                                            <div>Số điểm đạt được:</div>
+                                            <div class="title-socre">Số điểm đạt được:</div>
                                             <div class="score"><span class="text-danger">{{$user_point_total}}</span>/{{$tong_diem}}</div>
                                         </div>
                                     </div>
