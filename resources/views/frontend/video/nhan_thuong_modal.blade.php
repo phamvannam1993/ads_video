@@ -11,7 +11,7 @@
                     </div>
                    <div class="px-3 SVN-Volte-Rounded-Bold">
                         <div class="my-2">
-                            Trân trọng cảm ơn bạn đã tham gia trải nghiệm và tập trung xem Video về JHL, trả lời các câu hỏi để đạt được phần thưởng.
+                            Trân trọng cảm ơn bạn đã tham gia trải nghiệm và tập trung xem Video, trả lời các câu hỏi để đạt được phần thưởng.
                         </div>
                         <div lass="my-2">
                             Chúng tôi đã nhận được thông tin và kết quả trải nghiệm của bạn. Phần thưởng sẽ được chuyển tới bạn sớm nhất.
