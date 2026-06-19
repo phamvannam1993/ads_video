@@ -1,0 +1,15 @@
+/node_modules
+/public/hot
+/public/media/1/exercise_reply
+/public/media/1/video
+/public/media/4/video
+/public/editor
+/public/storage
+/vendor
+.env
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+video.zip
