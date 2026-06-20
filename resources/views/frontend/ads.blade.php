@@ -43,7 +43,7 @@
                 <div class="my-2">
                     @foreach($question_button_list as $key_b => $question_button)
                         <div class=" question_button question_button-{{$key_b+1}} @if($key_b > 0) question_button_none @endif ">
-                            <div class="color-orgin my-2 "><h5>@if($question_button->F_answer_button){{$question_button->F_answer_button->name}}@endif"</h5></div>
+                            <div class="color-orgin my-2 "><h5>@if($question_button->F_answer_button){{$question_button->F_answer_button->name}}@endif</h5></div>
 
                             <div class="text-center">
                                 <div class="w-100 button_answer text-deep  text-deep-{{$question_button->time_display}} point-modal-title time_video_button point-modal-title text-white" data-question_id="{{$question_button->id}}" data-question_type="button" data-key="{{$key_b+1}}" data-count="{{$question_button_list->count()}}" id="nut_bam">CHỌN</div>
