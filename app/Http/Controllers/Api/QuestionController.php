@@ -53,7 +53,7 @@ class QuestionController extends Controller
             }
             $right_answer = $question->time_display;
 
-            if($answer > $right_answer and $answer < $right_answer+5){
+            if($answer >= $right_answer and $answer < $right_answer+5){
                 $result_b = 'true';
             }else{
                 $result_b = 'false';
